@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kaznic-epp"
+dynamic = ["version"]
+description = "EPP client library for the .KZ registry (KazNIC): RFC 5730-5734, secDNS, RGP and KazNIC extensions"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "KazNIC" }]
+keywords = ["epp", "registry", "domain", "kaznic", "kz", "rdap"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: Name Service (DNS)",
+    "Typing :: Typed",
+]
+dependencies = ["lxml>=5.2"]
+
+[project.urls]
+Repository = "https://github.com/kaznic3/python-epp-client-library"
+Issues = "https://github.com/kaznic3/python-epp-client-library/issues"
+
+[project.optional-dependencies]
+# PKCS#12 client/trust stores for TLS; PEM files work without it.
+tls = ["cryptography>=42"]
+
+[project.entry-points."kaznic_epp.profiles"]
+kaznic-2026 = "kaznic_epp.kaznic.profile:KaznicProfile"
+
+[tool.hatch.version]
+path = "src/kaznic_epp/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kaznic_epp"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/kaznic_epp",
+    "README.md",
+    "LICENSE",
+    "pyproject.toml",
+]
+exclude = ["__pycache__", "*.pyc"]
