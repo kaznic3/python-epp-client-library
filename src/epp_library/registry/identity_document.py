@@ -1,6 +1,6 @@
 """Registrant identity confirmation document (Java ``RegistrantIdentityDocument``).
 
-Plain-text document of algorithm DOC-SPEC-REGISTRANT-IDENTITY-CONFIRMATION-V1 (KazNIC release
+Plain-text document of algorithm DOC-SPEC-REGISTRANT-IDENTITY-CONFIRMATION-V1 (registry release
 01.06.2026). The registrant signs exactly these UTF-8 bytes (no BOM, LF line breaks, no line break
 at the end) with a detached CAdES-T signature; the registry rebuilds the same text from the domain
 and registrant data and verifies the signature against it.
@@ -16,8 +16,8 @@ import builtins
 import os
 from dataclasses import dataclass
 
-from kaznic_epp._compat import is_blank, java_trim
-from kaznic_epp.responses import ContactInfoResult, DomainInfoResult
+from epp_library._compat import is_blank, java_trim
+from epp_library.responses import ContactInfoResult, DomainInfoResult
 
 __all__ = ["TEMPLATE", "RegistrantIdentityDocument"]
 

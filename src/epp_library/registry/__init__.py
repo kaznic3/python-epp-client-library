@@ -1,36 +1,36 @@
-"""KazNIC profile ``kaznic:2026`` (label ``v1``): registry extensions, rules and tools.
+"""Registry profile ``registry:2026`` (label ``v1``): registry extensions, rules and tools.
 
-* :class:`KaznicProfile` and :class:`KaznicCodec` - the profile selected with ``server.profile=v1``;
+* :class:`RegistryProfile` and :class:`RegistryCodec` - the profile selected with ``server.profile=v1``;
 * command extensions: :class:`RegistrationPurpose`, :class:`ServerLocation`,
-  :class:`DigitalSignature` (and :class:`~kaznic_epp.commands.ResidenceDetails` from the core);
+  :class:`DigitalSignature` (and :class:`~epp_library.commands.ResidenceDetails` from the core);
 * the ``account:info`` command (:class:`AccountInfo`) and its :class:`AccountInfoResult`;
 * registry poll notices: :class:`DomainChange` and :class:`DomainDeletion`;
 * tools: transliteration (:class:`Transliterator`), the document a registrant signs
   (:class:`RegistrantIdentityDocument`), detached CMS signatures (:class:`DetachedSignature`),
-  identifier formats (:class:`IdentifierFormats`) and the registry rules (:class:`KaznicValidation`,
-  :class:`KaznicDelegation`).
+  identifier formats (:class:`IdentifierFormats`) and the registry rules (:class:`RegistryValidation`,
+  :class:`RegistryDelegation`).
 """
 
-from kaznic_epp.kaznic.account import AccountInfo, AccountInfoResult, AccountItem, LockedDomain
-from kaznic_epp.kaznic.codec import KaznicCodec
-from kaznic_epp.kaznic.delegation import KaznicDelegation
-from kaznic_epp.kaznic.extensions import RegistrationPurpose, ServerLocation
-from kaznic_epp.kaznic.identifiers import IdentifierFormats
-from kaznic_epp.kaznic.identity_document import RegistrantIdentityDocument
-from kaznic_epp.kaznic.poll import DomainChange, DomainDeletion, RegistryNotice, Status
-from kaznic_epp.kaznic.profile import KAZNIC_PROFILE_ID, KaznicProfile
-from kaznic_epp.kaznic.signature import (
+from epp_library.registry.account import AccountInfo, AccountInfoResult, AccountItem, LockedDomain
+from epp_library.registry.codec import RegistryCodec
+from epp_library.registry.delegation import RegistryDelegation
+from epp_library.registry.extensions import RegistrationPurpose, ServerLocation
+from epp_library.registry.identifiers import IdentifierFormats
+from epp_library.registry.identity_document import RegistrantIdentityDocument
+from epp_library.registry.poll import DomainChange, DomainDeletion, RegistryNotice, Status
+from epp_library.registry.profile import REGISTRY_PROFILE_ID, RegistryProfile
+from epp_library.registry.signature import (
     ActionType,
     DetachedSignature,
     DigitalSignature,
     DocSpec,
     SignerRole,
 )
-from kaznic_epp.kaznic.transliterate import Language, Transliterator
-from kaznic_epp.kaznic.validation import KaznicValidation
+from epp_library.registry.transliterate import Language, Transliterator
+from epp_library.registry.validation import RegistryValidation
 
 __all__ = [
-    "KAZNIC_PROFILE_ID",
+    "REGISTRY_PROFILE_ID",
     "AccountInfo",
     "AccountInfoResult",
     "AccountItem",
@@ -41,10 +41,10 @@ __all__ = [
     "DomainChange",
     "DomainDeletion",
     "IdentifierFormats",
-    "KaznicCodec",
-    "KaznicDelegation",
-    "KaznicProfile",
-    "KaznicValidation",
+    "RegistryCodec",
+    "RegistryDelegation",
+    "RegistryProfile",
+    "RegistryValidation",
     "Language",
     "LockedDomain",
     "RegistrantIdentityDocument",

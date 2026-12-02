@@ -1,9 +1,9 @@
-"""Registry rules of the KazNIC documentation release 01.06.2026 (Java ``KaznicValidation``).
+"""Registry rules of the documentation release 01.06.2026 (Java ``RegistryValidation``).
 
 These go beyond the RFC syntax:
 
 * Appendix 1: every contact text field outside ``postalInfo type="loc"`` is Latin
-  (transliterated); residence details follow :mod:`kaznic_epp.kaznic.identifiers`.
+  (transliterated); residence details follow :mod:`epp_library.registry.identifiers`.
 * The address of ``contact:create`` and of a ``postalInfo type="int"`` in ``contact:update`` has a
   state or province (``sp``) and a postal code (``pc``) for every country; the registry answers
   2003 without naming the element otherwise.
@@ -16,11 +16,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from kaznic_epp import idn
-from kaznic_epp._compat import is_blank
-from kaznic_epp.commands.base import EppCommand
-from kaznic_epp.commands.contact import ContactCreate, ContactUpdate
-from kaznic_epp.commands.domain import (
+from epp_library import idn
+from epp_library._compat import is_blank
+from epp_library.commands.base import EppCommand
+from epp_library.commands.contact import ContactCreate, ContactUpdate
+from epp_library.commands.domain import (
     DomainCheck,
     DomainCreate,
     DomainDelete,
@@ -29,9 +29,9 @@ from kaznic_epp.commands.domain import (
     DomainTransfer,
     DomainUpdate,
 )
-from kaznic_epp.kaznic import delegation, identifiers, transliterate
+from epp_library.registry import delegation, identifiers, transliterate
 
-__all__ = ["ZONES", "KaznicValidation", "validate", "zone"]
+__all__ = ["ZONES", "RegistryValidation", "validate", "zone"]
 
 ZONES: tuple[str, ...] = ("kz", "xn--80ao21a")
 """Zones served by the registry in ASCII form: .kz and .қаз."""
@@ -42,7 +42,7 @@ def validate(command: EppCommand[Any]) -> None:
 
     Commands without registry rules pass unchanged.
 
-    :raises ValueError: if a domain is outside the KazNIC zones, a domain is created without a
+    :raises ValueError: if a domain is outside the registry zones, a domain is created without a
         registrant or with exactly one distinct nameserver, contact text or residence details
         break appendix 1, or a contact address lacks sp or pc
     """
@@ -54,7 +54,7 @@ def validate(command: EppCommand[Any]) -> None:
         zone(command.name)
         delegation.validate(delegation.names(command.nameservers, command.host_attributes))
         if not command.registrant:
-            raise ValueError("KazNIC requires a registrant for domain:create")
+            raise ValueError("The registry requires a registrant for domain:create")
     elif isinstance(command, DomainCheck):
         for name in command.names:
             zone(name)
@@ -65,14 +65,14 @@ def validate(command: EppCommand[Any]) -> None:
 
 
 def zone(ascii_name: str) -> None:
-    """Rejects names outside the KazNIC zones.
+    """Rejects names outside the registry zones.
 
     :param ascii_name: normalised ASCII domain name
     :raises ValueError: if the name is not below .kz or .қаз
     """
     if not any(idn.is_within(ascii_name, item) for item in ZONES):
         raise ValueError(
-            f"Domain {idn.to_unicode(ascii_name)} is outside the KazNIC zones .kz and .қаз"
+            f"Domain {idn.to_unicode(ascii_name)} is outside the registry zones .kz and .қаз"
         )
 
 
@@ -113,7 +113,7 @@ def _contact_update(update: ContactUpdate) -> None:
 def _address_codes(province: str | None, postal_code: str | None) -> None:
     if is_blank(province) or is_blank(postal_code):
         raise ValueError(
-            "KazNIC requires sp (state or province) and pc (postal code) in a contact address"
+            "The registry requires sp (state or province) and pc (postal code) in a contact address"
         )
 
 
@@ -121,13 +121,13 @@ def _latin(field: str, value: str | None) -> None:
     if not value or transliterate.is_latin(value):
         return
     raise ValueError(
-        f"Field {field} must be written in Latin letters (KazNIC appendix 1); suggested: "
+        f"Field {field} must be written in Latin letters (registry appendix 1); suggested: "
         f"{transliterate.transliterate(value)}"
     )
 
 
-class KaznicValidation:
-    """Namespace mirroring the Java ``KaznicValidation`` utility class."""
+class RegistryValidation:
+    """Namespace mirroring the Java ``RegistryValidation`` utility class."""
 
     __slots__ = ()
 

@@ -1,4 +1,4 @@
-"""Generic RFC 5730-5733 profile for EPP servers without KazNIC extensions.
+"""Generic RFC 5730-5733 profile for EPP servers without registry extensions.
 
 :class:`StandardProfile` (``rfc:5730``, label ``5730``) speaks plain EPP: contact, domain and
 host objects, poll, and the standard secDNS-1.1 and rgp-1.0 extensions. It has no registry
@@ -12,11 +12,11 @@ from collections.abc import Sequence
 from collections.abc import Set as AbstractSet
 from typing import Any
 
-from kaznic_epp.commands.contact import ContactCreate, ContactUpdate
-from kaznic_epp.commands.rules import ContactRules
-from kaznic_epp.profile import BaseProfile, EppGreeting, ProfileId, ProfileMatch
-from kaznic_epp.xml.codec import BaseCodec
-from kaznic_epp.xml.names import (
+from epp_library.commands.contact import ContactCreate, ContactUpdate
+from epp_library.commands.rules import ContactRules
+from epp_library.profile import BaseProfile, EppGreeting, ProfileId, ProfileMatch
+from epp_library.xml.codec import BaseCodec
+from epp_library.xml.names import (
     CONTACT_NS,
     DOMAIN_NS,
     HOST_NS,
@@ -91,7 +91,7 @@ class StandardProfile(BaseProfile):
         return ProfileMatch.incompatible(*reasons) if reasons else ProfileMatch.success()
 
     def validate(self, command: Any) -> None:
-        """Refuses contact residence details (a KazNIC extension)."""
+        """Refuses contact residence details (a registry extension)."""
         if isinstance(command, ContactCreate):
             self._rules.validate(command.residence_details)
         elif isinstance(command, ContactUpdate):

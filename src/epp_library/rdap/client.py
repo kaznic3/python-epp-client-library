@@ -12,19 +12,19 @@ from datetime import timedelta
 from typing import Any
 from urllib.parse import quote, quote_plus
 
-from kaznic_epp import idn
-from kaznic_epp._compat import is_blank, java_trim
-from kaznic_epp.errors import SessionStateError
-from kaznic_epp.rdap import uris
-from kaznic_epp.rdap.bootstrap import IANA_DNS, RdapBootstrap
-from kaznic_epp.rdap.http import (
+from epp_library import idn
+from epp_library._compat import is_blank, java_trim
+from epp_library.errors import SessionStateError
+from epp_library.rdap import uris
+from epp_library.rdap.bootstrap import IANA_DNS, RdapBootstrap
+from epp_library.rdap.http import (
     MAX_REDIRECTS,
     MAX_RESPONSE_BYTES,
     MEDIA_TYPE,
     HttpSender,
     RdapHttp,
 )
-from kaznic_epp.rdap.json_reader import Json
+from epp_library.rdap.json_reader import Json
 
 __all__ = ["MAX_REDIRECTS", "MAX_RESPONSE_BYTES", "MEDIA_TYPE", "RdapClient", "RdapResponse"]
 
@@ -79,7 +79,7 @@ class RdapClient:
     :param timeout: positive timeout of at most one day; a total redirect deadline in restricted
         mode
     :param same_origin_only: reject redirects to another HTTPS origin (needs ``base_url``)
-    :param sender: network seam (:class:`~kaznic_epp.rdap.http.UrllibSender` by default)
+    :param sender: network seam (:class:`~epp_library.rdap.http.UrllibSender` by default)
     :raises ValueError: if the URL or the timeout is invalid
     :raises TypeError: if the timeout is not a ``timedelta``
     """

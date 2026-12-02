@@ -1,7 +1,7 @@
-"""Registry-initiated poll messages of the KazNIC poll extension (Java ``RegistryNotice``).
+"""Registry-initiated poll messages of the registry poll extension (Java ``RegistryNotice``).
 
 poll_response_ext_1.0: status changes and deletions made by the registry, delivered as
-``domain:chgData`` and ``domain:delData``. Value types only; the KazNIC codec reads the XML.
+``domain:chgData`` and ``domain:delData``. Value types only; the registry codec reads the XML.
 """
 
 from __future__ import annotations

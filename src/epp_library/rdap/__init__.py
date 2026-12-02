@@ -6,15 +6,15 @@ are parsed by :class:`Json` and can be outlined for display with :class:`RdapSum
 :class:`PublicDomainLookup` gives allowlisted public data for exact .KZ and .ҚАЗ names.
 """
 
-from kaznic_epp.rdap.bootstrap import IANA_DNS, RdapBootstrap
-from kaznic_epp.rdap.client import (
+from epp_library.rdap.bootstrap import IANA_DNS, RdapBootstrap
+from epp_library.rdap.client import (
     MAX_REDIRECTS,
     MAX_RESPONSE_BYTES,
     MEDIA_TYPE,
     RdapClient,
     RdapResponse,
 )
-from kaznic_epp.rdap.http import (
+from epp_library.rdap.http import (
     HttpReply,
     HttpRequest,
     HttpSender,
@@ -22,9 +22,9 @@ from kaznic_epp.rdap.http import (
     RdapHttpResponse,
     UrllibSender,
 )
-from kaznic_epp.rdap.json_reader import Json
-from kaznic_epp.rdap.lookup import (
-    KAZNIC_BASE,
+from epp_library.rdap.json_reader import Json
+from epp_library.rdap.lookup import (
+    REGISTRY_BASE,
     DomainLookupResult,
     DomainLookupStatus,
     LookupTransport,
@@ -33,11 +33,11 @@ from kaznic_epp.rdap.lookup import (
     PublicDomainLookup,
     PublicDomainRecord,
 )
-from kaznic_epp.rdap.summary import RdapSummary, summary_lines
+from epp_library.rdap.summary import RdapSummary, summary_lines
 
 __all__ = [
     "IANA_DNS",
-    "KAZNIC_BASE",
+    "REGISTRY_BASE",
     "MAX_REDIRECTS",
     "MAX_RESPONSE_BYTES",
     "MEDIA_TYPE",

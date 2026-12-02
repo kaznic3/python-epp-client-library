@@ -15,9 +15,9 @@ from dataclasses import dataclass
 from importlib.metadata import entry_points
 from typing import Any, Protocol, runtime_checkable
 
-from kaznic_epp._compat import is_blank, java_trim
-from kaznic_epp.errors import ProfileSelectionError
-from kaznic_epp.results import EppReply
+from epp_library._compat import is_blank, java_trim
+from epp_library.errors import ProfileSelectionError
+from epp_library.results import EppReply
 
 __all__ = [
     "BUILTIN_PROFILES",
@@ -39,10 +39,10 @@ __all__ = [
 
 _log = logging.getLogger(__name__)
 
-ENTRY_POINT_GROUP = "kaznic_epp.profiles"
+ENTRY_POINT_GROUP = "epp_library.profiles"
 """Entry point group scanned by :meth:`ProfileRegistry.discover`."""
 
-BUILTIN_PROFILES: tuple[str, ...] = ("kaznic_epp.kaznic.profile:KaznicProfile",)
+BUILTIN_PROFILES: tuple[str, ...] = ("epp_library.registry.profile:RegistryProfile",)
 """Profiles shipped with the package, loaded even when entry points are not installed."""
 
 
@@ -68,7 +68,7 @@ class EppGreeting:
 
 @dataclass(frozen=True, slots=True)
 class ProfileId:
-    """Stable identifier of one exact registry profile, such as ``kaznic:2026``.
+    """Stable identifier of one exact registry profile, such as ``registry:2026``.
 
     Both parts are Java-trimmed and must not be blank.
     """
@@ -129,17 +129,17 @@ class ProfilePreference:
 
     @classmethod
     def parse(cls, value: str | None) -> ProfilePreference:
-        """Parses ``server.profile``: a label such as ``v1`` (kaznic family) or ``family:version``.
+        """Parses ``server.profile``: a label such as ``v1`` (registry family) or ``family:version``.
 
         Raises ``ValueError`` for ``None``, blank, ``auto`` or malformed text.
         """
         if value is None or is_blank(value) or java_trim(value).lower() == "auto":
             raise ValueError(
-                "server.profile is required: use v1 or an exact ID such as kaznic:2026"
+                "server.profile is required: use v1 or an exact ID such as registry:2026"
             )
         requested = java_trim(value)
         if _LABEL.fullmatch(requested):
-            return cls.of(ProfileId("kaznic", requested.lower()))
+            return cls.of(ProfileId("registry", requested.lower()))
         return cls.of(ProfileId.parse(requested))
 
     @property
@@ -209,7 +209,7 @@ Candidate = ProfileSelectionReport.Candidate
 
 @runtime_checkable
 class CommandLike(Protocol):
-    """What the session layer needs from a command (``kaznic_epp.commands.base.EppCommand``)."""
+    """What the session layer needs from a command (``epp_library.commands.base.EppCommand``)."""
 
     @property
     def operation(self) -> str:
@@ -312,7 +312,7 @@ class BaseProfile:
 
     def login_object_uris(self, greeting: EppGreeting) -> Sequence[str]:
         """Contact is always requested; domain only when the server advertises it."""
-        from kaznic_epp.xml.names import CONTACT_NS, DOMAIN_NS
+        from epp_library.xml.names import CONTACT_NS, DOMAIN_NS
 
         if DOMAIN_NS in greeting.object_uris:
             return (CONTACT_NS, DOMAIN_NS)
@@ -324,7 +324,7 @@ class BaseProfile:
 
     def hello_request(self) -> str:
         """RFC 5730 section 2.3 hello."""
-        from kaznic_epp.xml.session_xml import hello
+        from epp_library.xml.session_xml import hello
 
         return hello()
 
@@ -359,7 +359,7 @@ class ProfileRegistry:
 
     @classmethod
     def discover(cls) -> ProfileRegistry:
-        """Profiles from entry points ``kaznic_epp.profiles`` plus the built-in profiles.
+        """Profiles from entry points ``epp_library.profiles`` plus the built-in profiles.
 
         An entry point may name a profile class (instantiated without arguments) or a profile
         instance. Entry points whose module or attribute cannot be imported are skipped with a

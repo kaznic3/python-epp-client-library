@@ -1,6 +1,6 @@
-﻿# kaznic-epp
+﻿# epp-library
 
-Python-библиотека KazNIC для встраивания EPP и RDAP в приложения, сервисы и клиенты.
+Python-библиотека для встраивания EPP и RDAP в приложения, сервисы и клиенты.
 API синхронный, команды и ответы типизированы. Встроенный профиль реестра поддерживает
 доменные зоны .KZ и .ҚАЗ.
 
@@ -11,7 +11,7 @@ API синхронный, команды и ответы типизирован�
   удаление; для соответствующих объектов — продление и трансфер.
 - DNSSEC: secDNS-1.1 (RFC 5910), вычисление key tag и DS (RFC 4034).
 - RGP (RFC 3915): запрос восстановления и отчёт о восстановлении.
-- Профиль `kaznic:2026` (`v1`): contact-ext, kz-law-ext, srvloc, сведения об учётной
+- Профиль `registry:2026` (`v1`): contact-ext, kz-law-ext, srvloc, сведения об учётной
   записи и уведомления реестра.
 - Нормализация IDN по IDNA2003, проверка команд и расширяемые профили EPP.
 - RDAP по HTTPS и публичный поиск доменов .KZ и .ҚАЗ.
@@ -24,14 +24,14 @@ Python 3.11 или новее. Обязательная зависимость �
 требует Git:
 
 ```bash
-python -m pip install "kaznic-epp @ git+https://github.com/kaznic3/python-epp-client-library.git@main"
+python -m pip install "epp-library @ git+https://github.com/kaznic3/python-epp-client-library.git@main"
 ```
 
 Для хранилищ сертификатов PKCS#12 (`.p12`/`.pfx`) доступна дополнительная зависимость
 `cryptography`:
 
 ```bash
-python -m pip install "kaznic-epp[tls] @ git+https://github.com/kaznic3/python-epp-client-library.git@main"
+python -m pip install "epp-library[tls] @ git+https://github.com/kaznic3/python-epp-client-library.git@main"
 ```
 
 Сертификаты PEM работают без этой дополнительной зависимости. Из локальной копии
@@ -53,7 +53,7 @@ python -m pip install "kaznic-epp[tls] @ git+https://github.com/kaznic3/python-e
 ```python
 import os
 
-from kaznic_epp import DomainCheck, EppClientConfig, ProfilePreference, open_session
+from epp_library import DomainCheck, EppClientConfig, ProfilePreference, open_session
 
 config = EppClientConfig(
     host=os.environ["EPP_HOST"],
@@ -61,7 +61,7 @@ config = EppClientConfig(
     tls=True,
     login=os.environ["EPP_LOGIN"],
     password=os.environ["EPP_PASSWORD"],
-    profile=ProfilePreference.parse("kaznic:2026"),
+    profile=ProfilePreference.parse("registry:2026"),
 )
 
 with open_session(config) as client:
@@ -86,8 +86,8 @@ with open_session(config) as client:
 соединение. Один экземпляр клиента обслуживает последовательный поток команд и не
 предназначен для совместного использования несколькими потоками.
 
-Профиль KazNIC встроен в пакет и зарегистрирован через entry point
-`kaznic_epp.profiles`. Его имена — `v1` и `kaznic:2026`. Несовместимый greeting приводит
+Профиль реестра встроен в пакет и зарегистрирован через entry point
+`epp_library.profiles`. Его имена — `v1` и `registry:2026`. Несовместимый greeting приводит
 к `ProfileSelectionError`; отчёт о выборе доступен в `error.report`.
 `EppProfile` и `ProfileRegistry` позволяют подключать дополнительные профили.
 
@@ -100,7 +100,7 @@ with open_session(config) as client:
 import os
 from pathlib import Path
 
-from kaznic_epp import TlsConfig
+from epp_library import TlsConfig
 
 config = config.with_changes(
     tls_config=TlsConfig(
@@ -129,7 +129,7 @@ PEM-хранилище ключей содержит сертификат и п�
 ```properties
 server.host=epp.example.com
 server.port=700
-server.profile=kaznic:2026
+server.profile=registry:2026
 server.tls=true
 server.connectTimeoutMillis=10000
 server.readTimeoutMillis=30000
@@ -147,7 +147,7 @@ profile.registrar.credentials.password=<EPP_PASSWORD>
 пример подключения выше.
 
 ```python
-from kaznic_epp import load_config, open_session
+from epp_library import load_config, open_session
 
 profile = load_config("profiles/registrar.properties")
 with open_session(profile.client) as client:
@@ -169,7 +169,7 @@ with open_session(profile.client) as client:
 ```python
 import os
 
-from kaznic_epp import (
+from epp_library import (
     ContactCreate, ContactReference, DomainCreate, DomainInfo, DomainUpdate,
     Poll, RegistrationPurpose, ResidenceDetails, RgpRestore, ServerLocation,
 )
@@ -216,7 +216,7 @@ poll = Poll.request()
 ```
 
 В примере сведения контакта, идентификаторы и адрес размещения поступают из окружения
-приложения. Профиль KazNIC требует латиницу в контактных полях вне
+приложения. Профиль реестра требует латиницу в контактных полях вне
 `postalInfo type="loc"`, область и почтовый индекс в адресе, корректные сведения
 о резидентстве и регистранта при создании домена. Для делегирования требуются как минимум
 два различных сервера имён; создание без делегирования допускается.
@@ -235,7 +235,7 @@ poll = Poll.request()
 
 `Poll.ack(message_id)` подтверждает обработанное сообщение очереди.
 `client.profile.account_info(AccountItem.BALANCE)` создаёт команду получения баланса
-для профиля KazNIC; `AccountItem` импортируется из `kaznic_epp`.
+для профиля реестра; `AccountItem` импортируется из `epp_library`.
 Для DNSSEC доступны `KeyData`, `DsData`, `DnssecTools`, `SecDnsCreate` и `SecDnsUpdate`.
 
 ### Подпись регистранта
@@ -249,8 +249,8 @@ poll = Poll.request()
 import os
 from pathlib import Path
 
-from kaznic_epp import DomainUpdate
-from kaznic_epp.kaznic import (
+from epp_library import DomainUpdate
+from epp_library.registry import (
     ActionType, DetachedSignature, DigitalSignature, DocSpec, SignerRole,
 )
 
@@ -290,7 +290,7 @@ update = DomainUpdate(
 ## Диагностика и безопасность
 
 - XML разбирается без DOCTYPE, внешних сущностей и сетевых обращений.
-- `EppReply.redacted_xml`, `client.preview` и `kaznic_epp.xml.redact.redact` маскируют
+- `EppReply.redacted_xml`, `client.preview` и `epp_library.xml.redact.redact` маскируют
   `pw`, `newPW`, `clPW`, `password`, `externalIdValue`, `signatureValue` и `signatureHash`.
 - `repr` конфигурации, команд с паролями и `DecodeError` скрывает секретные поля.
 - Маскирование секретов не удаляет все контактные и персональные данные из XML.
@@ -303,9 +303,9 @@ update = DomainUpdate(
 ```python
 from datetime import timedelta
 
-from kaznic_epp.rdap import KAZNIC_BASE, PublicDomainLookup
+from epp_library.rdap import REGISTRY_BASE, PublicDomainLookup
 
-lookup = PublicDomainLookup(KAZNIC_BASE, timedelta(seconds=10))
+lookup = PublicDomainLookup(REGISTRY_BASE, timedelta(seconds=10))
 result = lookup.lookup("example.kz")
 print(result.status.value)
 ```
@@ -327,4 +327,4 @@ print(result.status.value)
 
 ## Лицензия
 
-MIT. Copyright © 2026 KazNIC. Полный текст — в [LICENSE](./LICENSE).
+MIT. Полный текст — в [LICENSE](./LICENSE).

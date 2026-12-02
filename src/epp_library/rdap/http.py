@@ -20,7 +20,7 @@ from datetime import timedelta
 from typing import Any, Protocol
 from urllib.parse import quote
 
-from kaznic_epp.rdap import uris
+from epp_library.rdap import uris
 
 __all__ = [
     "MAX_REDIRECTS",

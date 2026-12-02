@@ -8,8 +8,8 @@ from datetime import datetime
 from enum import Enum
 from typing import ClassVar
 
-from kaznic_epp.commands import validation as v
-from kaznic_epp.commands.base import CommandExtension
+from epp_library.commands import validation as v
+from epp_library.commands.base import CommandExtension
 
 __all__ = ["RgpOperation", "RgpReport", "RgpRestore"]
 

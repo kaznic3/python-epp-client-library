@@ -1,4 +1,4 @@
-"""Cyrillic to Latin transliteration required by KazNIC (Java ``Transliterator``).
+"""Cyrillic to Latin transliteration required by the registry (Java ``Transliterator``).
 
 Every text field of a contact except the ``loc`` postal form must be Latin (appendix 1, files
 translit_ru.txt and translit_kk.txt, release 01.06.2026).

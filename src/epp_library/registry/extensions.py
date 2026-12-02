@@ -1,6 +1,6 @@
-"""KazNIC command extension values: kz-law-ext registration purpose and srvloc server location.
+"""Registry command extension values: kz-law-ext registration purpose and srvloc server location.
 
-Value types only; the KazNIC codec writes them as XML.
+Value types only; the registry codec writes them as XML.
 """
 
 from __future__ import annotations
@@ -8,8 +8,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from kaznic_epp._compat import is_blank, java_trim, utf16_len
-from kaznic_epp.commands.base import CommandExtension
+from epp_library._compat import is_blank, java_trim, utf16_len
+from epp_library.commands.base import CommandExtension
 
 __all__ = ["RegistrationPurpose", "ServerLocation"]
 

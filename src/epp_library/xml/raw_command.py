@@ -5,10 +5,10 @@ from __future__ import annotations
 
 from lxml import etree
 
-from kaznic_epp._compat import is_blank
-from kaznic_epp.profile import CommandLike
-from kaznic_epp.xml import secure
-from kaznic_epp.xml.names import EPP_NS, object_uri_for_operation
+from epp_library._compat import is_blank
+from epp_library.profile import CommandLike
+from epp_library.xml import secure
+from epp_library.xml.names import EPP_NS, object_uri_for_operation
 
 __all__ = ["MAX_REQUEST_XML_BYTES", "require_response_type", "validate_raw_command"]
 

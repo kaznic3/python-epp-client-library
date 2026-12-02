@@ -1,4 +1,4 @@
-"""Residence identifier rules of the KazNIC contact extension (Java ``IdentifierFormats``).
+"""Residence identifier rules of the registry contact extension (Java ``IdentifierFormats``).
 
 * Schema limits for every country: ``externalIdType`` ``[A-Z]{1,20}``, ``externalIdValue``
   1..50 characters.
@@ -14,8 +14,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from kaznic_epp._compat import utf16_len
-from kaznic_epp.commands.values import ResidenceDetails
+from epp_library._compat import utf16_len
+from epp_library.commands.values import ResidenceDetails
 
 __all__ = [
     "REFERENCES",

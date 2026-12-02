@@ -4,8 +4,8 @@ The key tag follows RFC 4034 appendix B and the DS digest RFC 4034 section 5.1.4
 canonical wire form followed by the DNSKEY RDATA. GOST R 34.11-94 (digest type 3, RFC 5933) is not
 provided by :mod:`hashlib`; such DS records must be computed by external DNSSEC tooling.
 
-:class:`~kaznic_epp.commands.KeyData` and :class:`~kaznic_epp.commands.DsData` live in
-:mod:`kaznic_epp.commands.secdns` (as in Java's command package); they are imported lazily here to
+:class:`~epp_library.commands.KeyData` and :class:`~epp_library.commands.DsData` live in
+:mod:`epp_library.commands.secdns` (as in Java's command package); they are imported lazily here to
 keep the module graph acyclic.
 """
 
@@ -16,10 +16,10 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import TYPE_CHECKING, ClassVar
 
-from kaznic_epp import idn
+from epp_library import idn
 
 if TYPE_CHECKING:
-    from kaznic_epp.commands.secdns import DsData, KeyData
+    from epp_library.commands.secdns import DsData, KeyData
 
 __all__ = ["DnssecRules", "DnssecTools", "canonical_name", "ds", "key_tag", "rdata"]
 
@@ -121,7 +121,7 @@ def ds(domain: str, key: KeyData, digest_type: int) -> DsData:
         ``UnsupportedOperationException``
     :raises ValueError: if the domain or digest type is invalid
     """
-    from kaznic_epp.commands.secdns import DsData
+    from epp_library.commands.secdns import DsData
 
     if digest_type == 3:
         raise NotImplementedError(

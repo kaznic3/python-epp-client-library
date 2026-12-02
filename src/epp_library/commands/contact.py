@@ -6,11 +6,11 @@ from collections.abc import Sequence
 from dataclasses import KW_ONLY, dataclass
 from typing import ClassVar
 
-from kaznic_epp.commands import validation as v
-from kaznic_epp.commands.base import CommandExtension, EppCommand, masked_repr
-from kaznic_epp.commands.statuses import StatusCodes
-from kaznic_epp.commands.values import Disclose, PostalInfo, ResidenceDetails, TransferAction
-from kaznic_epp.responses import (
+from epp_library.commands import validation as v
+from epp_library.commands.base import CommandExtension, EppCommand, masked_repr
+from epp_library.commands.statuses import StatusCodes
+from epp_library.commands.values import Disclose, PostalInfo, ResidenceDetails, TransferAction
+from epp_library.responses import (
     CheckResult,
     ContactCreateResult,
     ContactInfoResult,

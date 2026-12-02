@@ -8,13 +8,13 @@ from datetime import date, datetime
 from enum import Enum
 from typing import Any, ClassVar
 
-from kaznic_epp import idn
-from kaznic_epp._compat import is_blank
-from kaznic_epp.commands import validation as v
-from kaznic_epp.commands.base import CommandExtension, EppCommand, masked_repr
-from kaznic_epp.commands.statuses import StatusCodes
-from kaznic_epp.commands.values import ContactReference, DomainHostAttribute, TransferAction
-from kaznic_epp.responses import (
+from epp_library import idn
+from epp_library._compat import is_blank
+from epp_library.commands import validation as v
+from epp_library.commands.base import CommandExtension, EppCommand, masked_repr
+from epp_library.commands.statuses import StatusCodes
+from epp_library.commands.values import ContactReference, DomainHostAttribute, TransferAction
+from epp_library.responses import (
     CheckResult,
     CreatedResult,
     DomainInfoResult,

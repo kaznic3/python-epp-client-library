@@ -11,10 +11,10 @@ from datetime import timedelta
 from pathlib import Path
 from typing import Any
 
-from kaznic_epp._compat import is_blank, java_trim
-from kaznic_epp.commands.base import masked_repr
-from kaznic_epp.profile import ProfilePreference
-from kaznic_epp.properties import read_properties, write_properties
+from epp_library._compat import is_blank, java_trim
+from epp_library.commands.base import masked_repr
+from epp_library.profile import ProfilePreference
+from epp_library.properties import read_properties, write_properties
 
 __all__ = [
     "MAX_TIMEOUT",
@@ -343,7 +343,7 @@ def replace_password(source: str | os.PathLike[str], new_password: str) -> None:
     Raises ``ValueError`` for an empty password and ``SessionStateError`` when the profile has no
     saved password.
     """
-    from kaznic_epp.errors import SessionStateError
+    from epp_library.errors import SessionStateError
 
     if not new_password:
         raise ValueError("New password is required")

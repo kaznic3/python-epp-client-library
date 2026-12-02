@@ -8,8 +8,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from kaznic_epp._compat import is_blank
-from kaznic_epp.rdap.json_reader import Json
+from epp_library._compat import is_blank
+from epp_library.rdap.json_reader import Json
 
 __all__ = ["RdapSummary", "summary_lines"]
 

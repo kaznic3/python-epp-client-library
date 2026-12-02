@@ -1,13 +1,13 @@
-"""EPP client library for the .KZ registry (KazNIC).
+"""EPP client library for the .KZ registry.
 
-Synchronous RFC 5730-5734 client with secDNS-1.1 (RFC 5910), RGP (RFC 3915), the KazNIC 2026
-profile (contact-ext, kz-law-ext, srvloc, account) and an RDAP client (:mod:`kaznic_epp.rdap`).
+Synchronous RFC 5730-5734 client with secDNS-1.1 (RFC 5910), RGP (RFC 3915), the registry 2026
+profile (contact-ext, kz-law-ext, srvloc, account) and an RDAP client (:mod:`epp_library.rdap`).
 
 A session in brief::
 
     import os
 
-    from kaznic_epp import DomainCheck, EppClientConfig, ProfilePreference, open_session
+    from epp_library import DomainCheck, EppClientConfig, ProfilePreference, open_session
 
     config = EppClientConfig(
         host=os.environ["EPP_HOST"],
@@ -25,8 +25,8 @@ registry is returned as data in :class:`EppReply`; transport failures raise
 :class:`TransportError` and undecodable replies :class:`DecodeError`.
 """
 
-from kaznic_epp.client import EppClient, SessionState
-from kaznic_epp.commands import (
+from epp_library.client import EppClient, SessionState
+from epp_library.commands import (
     CommandExtension,
     ContactCheck,
     ContactCreate,
@@ -68,8 +68,8 @@ from kaznic_epp.commands import (
     StatusCodes,
     TransferAction,
 )
-from kaznic_epp.config import EppClientConfig, EppConfigFile, TlsConfig, load_config
-from kaznic_epp.errors import (
+from epp_library.config import EppClientConfig, EppConfigFile, TlsConfig, load_config
+from epp_library.errors import (
     DecodeError,
     EppError,
     ProfileSelectionError,
@@ -77,28 +77,28 @@ from kaznic_epp.errors import (
     TransportError,
     UnsupportedCommandError,
 )
-from kaznic_epp.kaznic import (
+from epp_library.registry import (
     AccountInfo,
     AccountInfoResult,
     AccountItem,
     DigitalSignature,
     DomainChange,
     DomainDeletion,
-    KaznicProfile,
+    RegistryProfile,
     LockedDomain,
     RegistrantIdentityDocument,
     RegistrationPurpose,
     RegistryNotice,
     ServerLocation,
 )
-from kaznic_epp.profile import (
+from epp_library.profile import (
     EppGreeting,
     EppProfile,
     ProfileId,
     ProfilePreference,
     ProfileRegistry,
 )
-from kaznic_epp.responses import (
+from epp_library.responses import (
     Availability,
     CheckResult,
     ContactCreateResult,
@@ -112,7 +112,7 @@ from kaznic_epp.responses import (
     PollResult,
     TransferResult,
 )
-from kaznic_epp.results import (
+from epp_library.results import (
     EppExtendedError,
     EppMessageQueue,
     EppPreparedRequest,
@@ -121,8 +121,8 @@ from kaznic_epp.results import (
     EppWireExchange,
     EppWireGreeting,
 )
-from kaznic_epp.session import EppSessionFactory, open_session
-from kaznic_epp.standard import StandardProfile
+from epp_library.session import EppSessionFactory, open_session
+from epp_library.standard import StandardProfile
 
 __version__ = "0.1.0"
 
@@ -186,7 +186,7 @@ __all__ = [
     "HostInfo",
     "HostInfoResult",
     "HostUpdate",
-    "KaznicProfile",
+    "RegistryProfile",
     "KeyData",
     "LockedDomain",
     "PendingActionResult",

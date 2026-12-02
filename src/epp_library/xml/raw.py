@@ -11,10 +11,10 @@ from datetime import datetime
 
 from lxml import etree
 
-from kaznic_epp._compat import is_blank, java_trim, parse_instant
-from kaznic_epp.results import EppMessageQueue
-from kaznic_epp.xml import secure
-from kaznic_epp.xml.names import EPP_NS
+from epp_library._compat import is_blank, java_trim, parse_instant
+from epp_library.results import EppMessageQueue
+from epp_library.xml import secure
+from epp_library.xml.names import EPP_NS
 
 __all__ = ["message_queue", "parse_java_int", "result_codes", "transaction_ids"]
 

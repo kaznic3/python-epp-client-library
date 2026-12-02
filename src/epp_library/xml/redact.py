@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from lxml import etree
 
-from kaznic_epp.xml import secure
+from epp_library.xml import secure
 
 __all__ = ["MASK", "REDACTION_FAILED", "SECRET_ELEMENTS", "redact", "redact_element"]
 

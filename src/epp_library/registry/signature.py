@@ -14,8 +14,8 @@ import re
 from dataclasses import dataclass
 from enum import Enum
 
-from kaznic_epp._compat import is_blank, utf16_len
-from kaznic_epp.commands.base import CommandExtension, masked_repr
+from epp_library._compat import is_blank, utf16_len
+from epp_library.commands.base import CommandExtension, masked_repr
 
 __all__ = [
     "MAX_FILE_BYTES",
@@ -195,7 +195,7 @@ class DigitalSignature(CommandExtension):
     """kz-law-ext 2.0 ``digitalSignature`` for ``domain:update``.
 
     A detached CMS/CAdES-T signature (Base64) of the document built by ``doc_spec_algorithm``
-    (see :class:`kaznic_epp.kaznic.identity_document.RegistrantIdentityDocument`). The registry
+    (see :class:`epp_library.registry.identity_document.RegistrantIdentityDocument`). The registry
     accepts certificates of the National Certification Authority of Kazakhstan (НУЦ РК) only and
     requires a TSP timestamp.
 

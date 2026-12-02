@@ -16,8 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from kaznic_epp.profile import ProfileSelectionReport
-    from kaznic_epp.results import EppMessageQueue
+    from epp_library.profile import ProfileSelectionReport
+    from epp_library.results import EppMessageQueue
 
 __all__ = [
     "DecodeError",
@@ -83,7 +83,7 @@ class DecodeError(EppError):
         For a poll request whose payload failed strict decoding it still gives the message ID
         needed for ``poll ack``. ``None`` when the response has no readable ``<msgQ>``.
         """
-        from kaznic_epp.xml import raw
+        from epp_library.xml import raw
 
         return raw.message_queue(self.response_xml)
 

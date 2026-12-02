@@ -1,6 +1,6 @@
 r"""Field rules shared by the commands (Java ``CommandValidation``).
 
-Java ``trim()``/``String.length()`` semantics are kept through :mod:`kaznic_epp._compat`. Java's
+Java ``trim()``/``String.length()`` semantics are kept through :mod:`epp_library._compat`. Java's
 ``\s``/``\S`` regex classes are ASCII-only, so they are spelled out explicitly here.
 """
 
@@ -10,8 +10,8 @@ import re
 from collections.abc import Iterable
 from typing import TypeVar
 
-from kaznic_epp._compat import is_blank, java_trim, utf16_len
-from kaznic_epp.commands.base import CommandExtension
+from epp_library._compat import is_blank, java_trim, utf16_len
+from epp_library.commands.base import CommandExtension
 
 __all__ = [
     "client_identifier",

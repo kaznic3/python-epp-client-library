@@ -11,7 +11,7 @@ attribute is ``None`` and an empty element is ``""``. Children of ``<resData>`` 
 can bind its own, see ``BaseCodec.bind_value``); the others stay lxml elements. A number that
 JAXB cannot convert rejects the whole reply with ``DecodeError("Cannot parse EPP XML")``.
 
-Every failure raises :class:`~kaznic_epp.errors.DecodeError` with the Java message.
+Every failure raises :class:`~epp_library.errors.DecodeError` with the Java message.
 """
 
 from __future__ import annotations
@@ -25,10 +25,10 @@ from typing import TypeVar
 
 from lxml import etree
 
-from kaznic_epp._compat import is_blank, java_trim, parse_instant
-from kaznic_epp.commands.values import HostAddress, ResidenceDetails
-from kaznic_epp.errors import DecodeError
-from kaznic_epp.responses import (
+from epp_library._compat import is_blank, java_trim, parse_instant
+from epp_library.commands.values import HostAddress, ResidenceDetails
+from epp_library.errors import DecodeError
+from epp_library.responses import (
     Availability,
     CheckResult,
     ContactCreateResult,
@@ -37,10 +37,10 @@ from kaznic_epp.responses import (
     HostInfoResult,
     TransferResult,
 )
-from kaznic_epp.results import EppExtendedError, EppMessageQueue, EppResult
-from kaznic_epp.xml import secure
-from kaznic_epp.xml.names import CONTACT_NS, DOMAIN_NS, EPP_NS, HOST_NS, RGP_NS, SECDNS_NS
-from kaznic_epp.xml.redact import redact, redact_element
+from epp_library.results import EppExtendedError, EppMessageQueue, EppResult
+from epp_library.xml import secure
+from epp_library.xml.names import CONTACT_NS, DOMAIN_NS, EPP_NS, HOST_NS, RGP_NS, SECDNS_NS
+from epp_library.xml.redact import redact, redact_element
 
 __all__ = [
     "ContactAddress",
@@ -844,7 +844,7 @@ def results(response: WireResponse) -> list[EppResult]:
 
 
 def _extended_errors(result: WireResult) -> list[EppExtendedError]:
-    """RFC 5730 ``<value>`` and ``<extValue>`` (standard wrapper and KazNIC bare form)."""
+    """RFC 5730 ``<value>`` and ``<extValue>`` (standard wrapper and registry bare form)."""
     errors: list[EppExtendedError] = []
     for child in result.unknown:
         if secure.namespace_of(child) != EPP_NS:

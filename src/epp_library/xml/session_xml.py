@@ -13,8 +13,8 @@ from collections.abc import Iterable
 
 from lxml import etree
 
-from kaznic_epp.xml.encode import STANDARD_DECLARATIONS, serialize
-from kaznic_epp.xml.names import EPP_NS
+from epp_library.xml.encode import STANDARD_DECLARATIONS, serialize
+from epp_library.xml.names import EPP_NS
 
 __all__ = ["command_hello", "hello", "login", "logout"]
 
@@ -46,7 +46,7 @@ def hello() -> str:
 
 
 def command_hello() -> str:
-    """Hello wrapped in a ``<command>`` element, for registries that expect it (KazNIC)."""
+    """Hello wrapped in a ``<command>`` element, for registries that expect it."""
     root = _envelope()
     command = etree.SubElement(root, _epp("command"))
     etree.SubElement(command, _epp("hello"))

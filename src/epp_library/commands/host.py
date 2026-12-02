@@ -6,12 +6,12 @@ from collections.abc import Sequence
 from dataclasses import KW_ONLY, dataclass
 from typing import ClassVar
 
-from kaznic_epp import idn
-from kaznic_epp.commands import validation as v
-from kaznic_epp.commands.base import EppCommand
-from kaznic_epp.commands.statuses import StatusCodes
-from kaznic_epp.commands.values import HostAddress
-from kaznic_epp.responses import CheckResult, CreatedResult, EmptyResult, HostInfoResult
+from epp_library import idn
+from epp_library.commands import validation as v
+from epp_library.commands.base import EppCommand
+from epp_library.commands.statuses import StatusCodes
+from epp_library.commands.values import HostAddress
+from epp_library.responses import CheckResult, CreatedResult, EmptyResult, HostInfoResult
 
 __all__ = ["HostCheck", "HostCreate", "HostDelete", "HostInfo", "HostUpdate"]
 

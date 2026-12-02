@@ -5,8 +5,8 @@ Every command is a frozen dataclass subclassing :class:`EppCommand`; extensions 
 :class:`ValueError` (:class:`TypeError` for values of the wrong type).
 """
 
-from kaznic_epp.commands.base import CommandExtension, EppCommand
-from kaznic_epp.commands.contact import (
+from epp_library.commands.base import CommandExtension, EppCommand
+from epp_library.commands.contact import (
     ContactCheck,
     ContactCreate,
     ContactDelete,
@@ -14,7 +14,7 @@ from kaznic_epp.commands.contact import (
     ContactTransfer,
     ContactUpdate,
 )
-from kaznic_epp.commands.domain import (
+from epp_library.commands.domain import (
     DomainCheck,
     DomainCreate,
     DomainDelete,
@@ -24,13 +24,13 @@ from kaznic_epp.commands.domain import (
     DomainTransfer,
     DomainUpdate,
 )
-from kaznic_epp.commands.host import HostCheck, HostCreate, HostDelete, HostInfo, HostUpdate
-from kaznic_epp.commands.poll import Poll
-from kaznic_epp.commands.rgp import RgpOperation, RgpReport, RgpRestore
-from kaznic_epp.commands.rules import ContactRules
-from kaznic_epp.commands.secdns import DsData, KeyData, SecDnsCreate, SecDnsUpdate
-from kaznic_epp.commands.statuses import StatusCodes
-from kaznic_epp.commands.values import (
+from epp_library.commands.host import HostCheck, HostCreate, HostDelete, HostInfo, HostUpdate
+from epp_library.commands.poll import Poll
+from epp_library.commands.rgp import RgpOperation, RgpReport, RgpRestore
+from epp_library.commands.rules import ContactRules
+from epp_library.commands.secdns import DsData, KeyData, SecDnsCreate, SecDnsUpdate
+from epp_library.commands.statuses import StatusCodes
+from epp_library.commands.values import (
     ContactReference,
     Disclose,
     DiscloseField,
@@ -40,8 +40,8 @@ from kaznic_epp.commands.values import (
     ResidenceDetails,
     TransferAction,
 )
-from kaznic_epp.dnssec import DnssecRules, DnssecTools
-from kaznic_epp.idn import DomainNames
+from epp_library.dnssec import DnssecRules, DnssecTools
+from epp_library.idn import DomainNames
 
 __all__ = [
     "CommandExtension",

@@ -208,7 +208,7 @@ def format_properties(
 def write_properties(
     path: str | os.PathLike[str],
     values: Mapping[str, str],
-    comment: str | None = "KazNIC EPP local settings",
+    comment: str | None = "EPP local settings",
 ) -> None:
     """Saves UTF-8 properties through a temporary file in the same directory and ``os.replace``.
 

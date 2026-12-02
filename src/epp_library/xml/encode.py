@@ -24,8 +24,8 @@ from datetime import UTC, datetime
 
 from lxml import etree
 
-from kaznic_epp._compat import is_blank
-from kaznic_epp.commands.contact import (
+from epp_library._compat import is_blank
+from epp_library.commands.contact import (
     ContactCheck,
     ContactCreate,
     ContactDelete,
@@ -33,7 +33,7 @@ from kaznic_epp.commands.contact import (
     ContactTransfer,
     ContactUpdate,
 )
-from kaznic_epp.commands.domain import (
+from epp_library.commands.domain import (
     DomainCheck,
     DomainCreate,
     DomainDelete,
@@ -42,11 +42,11 @@ from kaznic_epp.commands.domain import (
     DomainTransfer,
     DomainUpdate,
 )
-from kaznic_epp.commands.host import HostCheck, HostCreate, HostDelete, HostInfo, HostUpdate
-from kaznic_epp.commands.poll import Poll
-from kaznic_epp.commands.rgp import RgpRestore
-from kaznic_epp.commands.secdns import DsData, KeyData, SecDnsCreate, SecDnsUpdate
-from kaznic_epp.commands.values import (
+from epp_library.commands.host import HostCheck, HostCreate, HostDelete, HostInfo, HostUpdate
+from epp_library.commands.poll import Poll
+from epp_library.commands.rgp import RgpRestore
+from epp_library.commands.secdns import DsData, KeyData, SecDnsCreate, SecDnsUpdate
+from epp_library.commands.values import (
     ContactReference,
     Disclose,
     DomainHostAttribute,
@@ -54,7 +54,7 @@ from kaznic_epp.commands.values import (
     PostalInfo,
     TransferAction,
 )
-from kaznic_epp.xml.names import (
+from epp_library.xml.names import (
     CONTACT_NS,
     DOMAIN_NS,
     EPP_NS,
@@ -63,7 +63,7 @@ from kaznic_epp.xml.names import (
     RGP_NS,
     SECDNS_NS,
 )
-from kaznic_epp.xml.secure import XML_DECLARATION
+from epp_library.xml.secure import XML_DECLARATION
 
 __all__ = [
     "STANDARD_DECLARATIONS",

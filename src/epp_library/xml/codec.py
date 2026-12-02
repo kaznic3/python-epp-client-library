@@ -21,9 +21,9 @@ methods in snake_case):
 =============================== ==============================================================
 
 Failures: an unsupported command or an extension the server does not advertise or the profile
-cannot encode raises :class:`~kaznic_epp.errors.UnsupportedCommandError` at marshal time; a
+cannot encode raises :class:`~epp_library.errors.UnsupportedCommandError` at marshal time; a
 standard extension attached to the wrong command raises ``ValueError``. Every decoding failure
-raises :class:`~kaznic_epp.errors.DecodeError` (Java ``EppClientException``); an unexpected
+raises :class:`~epp_library.errors.DecodeError` (Java ``EppClientException``); an unexpected
 exception while reading typed data becomes ``DecodeError("Cannot decode <operation> response")``.
 """
 
@@ -36,9 +36,9 @@ from typing import Any, TypeVar
 
 from lxml import etree
 
-from kaznic_epp._compat import java_trim
-from kaznic_epp.commands.base import CommandExtension, EppCommand
-from kaznic_epp.commands.contact import (
+from epp_library._compat import java_trim
+from epp_library.commands.base import CommandExtension, EppCommand
+from epp_library.commands.contact import (
     ContactCheck,
     ContactCreate,
     ContactDelete,
@@ -46,7 +46,7 @@ from kaznic_epp.commands.contact import (
     ContactTransfer,
     ContactUpdate,
 )
-from kaznic_epp.commands.domain import (
+from epp_library.commands.domain import (
     DomainCheck,
     DomainCreate,
     DomainDelete,
@@ -55,14 +55,14 @@ from kaznic_epp.commands.domain import (
     DomainTransfer,
     DomainUpdate,
 )
-from kaznic_epp.commands.host import HostCheck, HostCreate, HostDelete, HostInfo, HostUpdate
-from kaznic_epp.commands.poll import Poll
-from kaznic_epp.commands.rgp import RgpRestore
-from kaznic_epp.commands.secdns import SecDnsCreate, SecDnsUpdate
-from kaznic_epp.commands.values import ResidenceDetails
-from kaznic_epp.errors import DecodeError, UnsupportedCommandError
-from kaznic_epp.profile import EppGreeting, ProfileId
-from kaznic_epp.responses import (
+from epp_library.commands.host import HostCheck, HostCreate, HostDelete, HostInfo, HostUpdate
+from epp_library.commands.poll import Poll
+from epp_library.commands.rgp import RgpRestore
+from epp_library.commands.secdns import SecDnsCreate, SecDnsUpdate
+from epp_library.commands.values import ResidenceDetails
+from epp_library.errors import DecodeError, UnsupportedCommandError
+from epp_library.profile import EppGreeting, ProfileId
+from epp_library.responses import (
     CreatedResult,
     DomainInfoResult,
     DomainRenewResult,
@@ -70,11 +70,11 @@ from kaznic_epp.responses import (
     PendingActionResult,
     PollResult,
 )
-from kaznic_epp.results import EppReply
-from kaznic_epp.xml import decode, encode
-from kaznic_epp.xml.decode import WireContainer, WireResponse
-from kaznic_epp.xml.names import EPP_NS, RGP_NS, SECDNS_NS
-from kaznic_epp.xml.redact import redact
+from epp_library.results import EppReply
+from epp_library.xml import decode, encode
+from epp_library.xml.decode import WireContainer, WireResponse
+from epp_library.xml.names import EPP_NS, RGP_NS, SECDNS_NS
+from epp_library.xml.redact import redact
 
 __all__ = ["BaseCodec"]
 

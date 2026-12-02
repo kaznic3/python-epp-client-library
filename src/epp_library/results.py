@@ -6,11 +6,11 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import TYPE_CHECKING, Generic, TypeVar
 
-from kaznic_epp._compat import java_trim
-from kaznic_epp.errors import SessionStateError
+from epp_library._compat import java_trim
+from epp_library.errors import SessionStateError
 
 if TYPE_CHECKING:
-    from kaznic_epp.profile import EppGreeting
+    from epp_library.profile import EppGreeting
 
 __all__ = [
     "EppExtendedError",
@@ -160,14 +160,14 @@ class EppReply(Generic[T]):
     @property
     def client_transaction_id(self) -> str:
         """``clTRID`` echoed by the server, or ``""`` when the reply has none."""
-        from kaznic_epp.xml import raw
+        from epp_library.xml import raw
 
         return raw.transaction_ids(self.redacted_xml)[0]
 
     @property
     def server_transaction_id(self) -> str:
         """``svTRID`` assigned by the server (keep it for audits), or ``""`` when absent."""
-        from kaznic_epp.xml import raw
+        from epp_library.xml import raw
 
         return raw.transaction_ids(self.redacted_xml)[1]
 
@@ -185,7 +185,7 @@ class EppWireExchange(Generic[T]):
 
     def with_redacted_request(self) -> EppWireExchange[T]:
         """Same exchange with credentials masked in the request."""
-        from kaznic_epp.xml.redact import redact
+        from epp_library.xml.redact import redact
 
         return EppWireExchange(redact(self.request_xml), self.response_xml, self.reply)
 
@@ -242,4 +242,4 @@ class EppPreparedRequest(Generic[T]):
         )
 
 
-from kaznic_epp.commands.base import EppCommand
+from epp_library.commands.base import EppCommand

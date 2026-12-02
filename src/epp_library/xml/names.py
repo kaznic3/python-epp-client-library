@@ -1,8 +1,8 @@
 """Namespace URIs and the fixed prefix map.
 
-The KazNIC XML dispatcher answers 2400 to auto-generated prefixes such as ``ns2``, so every
+The registry XML dispatcher answers 2400 to auto-generated prefixes such as ``ns2``, so every
 outgoing document uses exactly these prefixes (Java ``@XmlNs`` declarations of the core and the
-KazNIC 2026 packages).
+registry 2026 packages).
 """
 
 from __future__ import annotations
@@ -48,9 +48,9 @@ CONTACT_EXT_NS = "urn:kaznic:params:xml:ns:contact-ext-1.0"
 KZ_LAW_EXT_NS = "urn:kaznic:params:xml:ns:kz-law-ext-2.0"
 SRVLOC_NS = "urn:kaznic:params:xml:ns:srvloc-1.0"
 ACCOUNT_NS = "urn:kaznic:params:xml:ns:account-1.0"
-"""KazNIC account info response namespace (prefix ``account-data``)."""
+"""Registry account info response namespace (prefix ``account-data``)."""
 ACCOUNT_REQUEST_NS = "urn:ietf:params:xml:ns:account-1.0"
-"""KazNIC account info request namespace (prefix ``account``)."""
+"""Registry account info request namespace (prefix ``account``)."""
 
 PREFIXES: Mapping[str | None, str] = MappingProxyType(
     {

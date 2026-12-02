@@ -9,9 +9,9 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import ClassVar
 
-from kaznic_epp.commands import validation as v
-from kaznic_epp.commands.base import CommandExtension
-from kaznic_epp.dnssec import DnssecRules
+from epp_library.commands import validation as v
+from epp_library.commands.base import CommandExtension
+from epp_library.dnssec import DnssecRules
 
 __all__ = ["DsData", "KeyData", "SecDnsCreate", "SecDnsUpdate"]
 

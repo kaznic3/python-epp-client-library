@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from kaznic_epp.client import EppClient
-from kaznic_epp.config import EppClientConfig
-from kaznic_epp.profile import ProfileRegistry, ProfileSelector
-from kaznic_epp.transport import EppTransport
-from kaznic_epp.xml.greeting import parse_greeting
+from epp_library.client import EppClient
+from epp_library.config import EppClientConfig
+from epp_library.profile import ProfileRegistry, ProfileSelector
+from epp_library.transport import EppTransport
+from epp_library.xml.greeting import parse_greeting
 
 __all__ = ["EppSessionFactory", "open_session"]
 
@@ -20,9 +20,9 @@ def open_session(
 
     ``registry`` defaults to :meth:`ProfileRegistry.discover`. Raises ``ValueError`` if the
     configuration does not pin a profile (before any socket is opened),
-    :class:`~kaznic_epp.errors.ProfileSelectionError` if the greeting does not suit the profile,
-    :class:`~kaznic_epp.errors.TransportError` if connecting, TLS or reading the greeting fails,
-    :class:`~kaznic_epp.errors.DecodeError` if the greeting cannot be parsed. On any failure the
+    :class:`~epp_library.errors.ProfileSelectionError` if the greeting does not suit the profile,
+    :class:`~epp_library.errors.TransportError` if connecting, TLS or reading the greeting fails,
+    :class:`~epp_library.errors.DecodeError` if the greeting cannot be parsed. On any failure the
     connection is closed.
     """
     if config is None:

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from kaznic_epp.commands.values import ResidenceDetails
+from epp_library.commands.values import ResidenceDetails
 
 __all__ = ["ContactRules"]
 

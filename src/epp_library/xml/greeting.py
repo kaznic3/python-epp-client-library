@@ -1,16 +1,16 @@
-"""Decodes an RFC 5730 greeting into :class:`~kaznic_epp.profile.EppGreeting` (Java
+"""Decodes an RFC 5730 greeting into :class:`~epp_library.profile.EppGreeting` (Java
 ``GreetingParser``)."""
 
 from __future__ import annotations
 
 from lxml import etree
 
-from kaznic_epp._compat import java_trim
-from kaznic_epp.errors import DecodeError
-from kaznic_epp.profile import EppGreeting
-from kaznic_epp.xml import secure
-from kaznic_epp.xml.names import EPP_NS
-from kaznic_epp.xml.raw import parse_java_int
+from epp_library._compat import java_trim
+from epp_library.errors import DecodeError
+from epp_library.profile import EppGreeting
+from epp_library.xml import secure
+from epp_library.xml.names import EPP_NS
+from epp_library.xml.raw import parse_java_int
 
 __all__ = ["parse_greeting"]
 

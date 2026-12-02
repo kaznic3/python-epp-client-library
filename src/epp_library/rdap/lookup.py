@@ -13,15 +13,15 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Any, Protocol
 
-from kaznic_epp import idn
-from kaznic_epp._compat import java_trim, parse_instant
-from kaznic_epp.commands import DsData
-from kaznic_epp.rdap import uris
-from kaznic_epp.rdap.client import RdapClient, RdapResponse
-from kaznic_epp.rdap.json_reader import Json
+from epp_library import idn
+from epp_library._compat import java_trim, parse_instant
+from epp_library.commands import DsData
+from epp_library.rdap import uris
+from epp_library.rdap.client import RdapClient, RdapResponse
+from epp_library.rdap.json_reader import Json
 
 __all__ = [
-    "KAZNIC_BASE",
+    "REGISTRY_BASE",
     "DomainLookupResult",
     "DomainLookupStatus",
     "LookupTransport",
@@ -31,7 +31,7 @@ __all__ = [
     "PublicDomainRecord",
 ]
 
-KAZNIC_BASE = "https://rdap.nic.kz/"
+REGISTRY_BASE = "https://rdap.nic.kz/"
 """Default operator-configurable registry source."""
 
 _MAX_TEXT_CODE_POINTS = 1024
@@ -53,7 +53,7 @@ class DomainLookupStatus(enum.Enum):
     INVALID_RESPONSE = "INVALID_RESPONSE"
     """HTTP 200 did not contain a valid matching domain record."""
     INVALID_QUERY = "INVALID_QUERY"
-    """Input is not one domain in the configured KazNIC zones."""
+    """Input is not one domain in the configured zones."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -160,7 +160,7 @@ class PublicDomainLookup:
 
     __slots__ = ("_base", "_clock", "_transport")
 
-    KAZNIC_BASE = KAZNIC_BASE
+    REGISTRY_BASE = REGISTRY_BASE
 
     def __init__(
         self,

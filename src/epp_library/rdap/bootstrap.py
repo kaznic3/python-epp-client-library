@@ -8,9 +8,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from kaznic_epp._compat import utf16_len
-from kaznic_epp.rdap import uris
-from kaznic_epp.rdap.json_reader import Json
+from epp_library._compat import utf16_len
+from epp_library.rdap import uris
+from epp_library.rdap.json_reader import Json
 
 __all__ = ["IANA_DNS", "RdapBootstrap"]
 

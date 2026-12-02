@@ -1,4 +1,4 @@
-"""XML of the KazNIC extensions (Java ``ContactExtensionWire``, ``KzLawExtensionWire``,
+"""XML of the registry extensions (Java ``ContactExtensionWire``, ``KzLawExtensionWire``,
 ``ServerLocationWire``, ``AccountWire``, ``AccountInfoXml`` and ``RegistryPollWire``).
 
 Outgoing elements are plain lxml elements in the canonical namespaces; the codec serializer gives
@@ -7,8 +7,8 @@ arrive already rewritten to the canonical namespaces and are bound to the small 
 below with JAXB semantics: a repeated single-valued element keeps the last occurrence, an absent
 element or attribute is ``None``.
 
-Each extension is accepted under every URI form found in the KazNIC documents; the first form the
-server advertises is used on the wire (Java ``Kaznic2026Profile`` alias lists).
+Each extension is accepted under every URI form found in the registry documents; the first form the
+server advertises is used on the wire.
 """
 
 from __future__ import annotations
@@ -20,17 +20,17 @@ from decimal import Decimal, InvalidOperation
 
 from lxml import etree
 
-from kaznic_epp._compat import is_blank, java_trim
-from kaznic_epp.commands.values import ResidenceDetails
-from kaznic_epp.errors import DecodeError
-from kaznic_epp.kaznic.account import AccountInfo, AccountInfoResult, AccountItem, LockedDomain
-from kaznic_epp.kaznic.extensions import RegistrationPurpose, ServerLocation
-from kaznic_epp.kaznic.signature import DigitalSignature
-from kaznic_epp.profile import EppGreeting
-from kaznic_epp.xml import secure
-from kaznic_epp.xml.decode import child_text, children, leaf_text
-from kaznic_epp.xml.encode import add
-from kaznic_epp.xml.names import (
+from epp_library._compat import is_blank, java_trim
+from epp_library.commands.values import ResidenceDetails
+from epp_library.errors import DecodeError
+from epp_library.registry.account import AccountInfo, AccountInfoResult, AccountItem, LockedDomain
+from epp_library.registry.extensions import RegistrationPurpose, ServerLocation
+from epp_library.registry.signature import DigitalSignature
+from epp_library.profile import EppGreeting
+from epp_library.xml import secure
+from epp_library.xml.decode import child_text, children, leaf_text
+from epp_library.xml.encode import add
+from epp_library.xml.names import (
     ACCOUNT_NS,
     ACCOUNT_REQUEST_NS,
     CONTACT_EXT_NS,
@@ -76,7 +76,7 @@ CONTACT_EXTENSION_ALIASES: tuple[str, ...] = (
     "http://nic.kz/contact-ext-1.0",
     "urn:ietf:params:xml:ns:contact-ext-1.0",
 )
-"""URI forms of contact-ext-1.0 found in the KazNIC documents, canonical first."""
+"""URI forms of contact-ext-1.0 found in the registry documents, canonical first."""
 
 KZ_LAW_EXTENSION_2_ALIASES: tuple[str, ...] = (
     KZ_LAW_EXT_NS,
@@ -276,7 +276,7 @@ class StatusData:
 
 @dataclass(slots=True)
 class DomainChangeData:
-    """KazNIC ``domain:chgData`` poll payload; ``added``/``removed`` ``None`` when absent."""
+    """Registry ``domain:chgData`` poll payload; ``added``/``removed`` ``None`` when absent."""
 
     name: str | None
     op_date: str | None
@@ -286,7 +286,7 @@ class DomainChangeData:
 
 @dataclass(slots=True)
 class DomainDeleteData:
-    """KazNIC ``domain:delData`` poll payload."""
+    """Registry ``domain:delData`` poll payload."""
 
     name: str | None
     op_date: str | None
@@ -377,7 +377,7 @@ def _domain_change(element: etree._Element) -> DomainChangeData:
 
 
 def bind(element: etree._Element) -> object | None:
-    """Binds a KazNIC response element (canonical namespace); ``None`` for anything else."""
+    """Binds a registry response element (canonical namespace); ``None`` for anything else."""
     namespace = secure.namespace_of(element)
     name = secure.local_name(element)
     if name == "infData":

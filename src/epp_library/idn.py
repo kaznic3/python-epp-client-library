@@ -17,7 +17,7 @@ from __future__ import annotations
 import re
 from encodings import idna as _idna
 
-from kaznic_epp._compat import is_blank, java_trim
+from epp_library._compat import is_blank, java_trim
 
 __all__ = [
     "MAX_LABEL_LENGTH",

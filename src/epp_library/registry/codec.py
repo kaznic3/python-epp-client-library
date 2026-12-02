@@ -1,4 +1,4 @@
-"""Wire codec of the KazNIC documentation release 01.06.2026 (Java ``Kaznic2026Codec``).
+"""Wire codec of the registry documentation release 01.06.2026.
 
 Adds to the core codec:
 
@@ -11,7 +11,7 @@ Adds to the core codec:
 * the ``account:info`` command;
 * registry poll notices ``domain:chgData`` and ``domain:delData``;
 * contact handles compared without regard to letter case;
-* every KazNIC namespace accepted under all URI forms of the registry documents.
+* every registry namespace accepted under all URI forms of the registry documents.
 
 Failures at encoding time: an extension the server does not advertise, or one that needs
 kz-law-ext 2.0 while only 1.0 is advertised, raises :class:`UnsupportedCommandError`; an
@@ -26,23 +26,23 @@ from typing import Any, TypeVar
 
 from lxml import etree
 
-from kaznic_epp._compat import java_trim, utf16_len
-from kaznic_epp.commands.base import CommandExtension, EppCommand
-from kaznic_epp.commands.contact import ContactCreate, ContactUpdate
-from kaznic_epp.commands.domain import DomainCreate, DomainUpdate
-from kaznic_epp.commands.values import ResidenceDetails
-from kaznic_epp.errors import UnsupportedCommandError
-from kaznic_epp.kaznic import wire
-from kaznic_epp.kaznic.account import AccountInfo
-from kaznic_epp.kaznic.extensions import RegistrationPurpose, ServerLocation
-from kaznic_epp.kaznic.poll import DomainChange, DomainDeletion, Status
-from kaznic_epp.kaznic.signature import DigitalSignature
-from kaznic_epp.profile import EppGreeting
-from kaznic_epp.responses import DomainInfoResult
-from kaznic_epp.xml import encode
-from kaznic_epp.xml.codec import BaseCodec
-from kaznic_epp.xml.decode import WireResponse
-from kaznic_epp.xml.names import (
+from epp_library._compat import java_trim, utf16_len
+from epp_library.commands.base import CommandExtension, EppCommand
+from epp_library.commands.contact import ContactCreate, ContactUpdate
+from epp_library.commands.domain import DomainCreate, DomainUpdate
+from epp_library.commands.values import ResidenceDetails
+from epp_library.errors import UnsupportedCommandError
+from epp_library.registry import wire
+from epp_library.registry.account import AccountInfo
+from epp_library.registry.extensions import RegistrationPurpose, ServerLocation
+from epp_library.registry.poll import DomainChange, DomainDeletion, Status
+from epp_library.registry.signature import DigitalSignature
+from epp_library.profile import EppGreeting
+from epp_library.responses import DomainInfoResult
+from epp_library.xml import encode
+from epp_library.xml.codec import BaseCodec
+from epp_library.xml.decode import WireResponse
+from epp_library.xml.names import (
     ACCOUNT_NS,
     ACCOUNT_REQUEST_NS,
     CONTACT_EXT_NS,
@@ -56,11 +56,11 @@ from kaznic_epp.xml.names import (
     SRVLOC_NS,
 )
 
-__all__ = ["KAZNIC_DECLARATIONS", "KaznicCodec"]
+__all__ = ["REGISTRY_DECLARATIONS", "RegistryCodec"]
 
 T = TypeVar("T")
 
-KAZNIC_DECLARATIONS: tuple[tuple[str | None, str], ...] = (
+REGISTRY_DECLARATIONS: tuple[tuple[str | None, str], ...] = (
     (None, EPP_NS),
     ("srvloc", SRVLOC_NS),
     ("secDNS", SECDNS_NS),
@@ -73,7 +73,7 @@ KAZNIC_DECLARATIONS: tuple[tuple[str | None, str], ...] = (
     ("account", ACCOUNT_REQUEST_NS),
     ("account-data", ACCOUNT_NS),
 )
-"""Root declarations of the KazNIC JAXB binding, in the order the Java marshaller writes them."""
+"""Root declarations of the registry JAXB binding, in the order the Java marshaller writes them."""
 
 _NAMESPACE_ALIASES: Mapping[str, Sequence[str]] = {
     CONTACT_EXT_NS: wire.CONTACT_EXTENSION_ALIASES,
@@ -83,17 +83,17 @@ _NAMESPACE_ALIASES: Mapping[str, Sequence[str]] = {
 }
 
 
-class KaznicCodec(BaseCodec):
-    """Java ``Kaznic2026Codec``: the core codec plus the KazNIC extensions."""
+class RegistryCodec(BaseCodec):
+    """The core codec plus the registry extensions."""
 
     # ------------------------------------------------------------------------------- hooks
 
     def contact_identifiers_ignore_case(self) -> bool:
-        """KazNIC compares contact handles without regard to letter case."""
+        """The registry compares contact handles without regard to letter case."""
         return True
 
     def declared_prefixes(self) -> encode.Declarations:
-        return KAZNIC_DECLARATIONS
+        return REGISTRY_DECLARATIONS
 
     def create_extension(self, command: ContactCreate) -> etree._Element | None:
         """contact-ext residence details of ``contact:create``; sent without advertisement."""
@@ -161,7 +161,7 @@ class KaznicCodec(BaseCodec):
     def marshal_custom(
         self, command: EppCommand[Any], target: etree._Element, greeting: EppGreeting
     ) -> bool:
-        """Encodes ``account:info``, the only command KazNIC adds to the RFC set.
+        """Encodes ``account:info``, the only command the registry adds to the RFC set.
 
         It is sent even when the greeting does not list the account extension; the registry
         answer decides.
@@ -248,7 +248,7 @@ class KaznicCodec(BaseCodec):
         return result
 
     def namespace_aliases(self) -> Mapping[str, Sequence[str]]:
-        """Each KazNIC extension namespace and the URI forms found in the registry documents."""
+        """Each registry extension namespace and the URI forms found in the registry documents."""
         return _NAMESPACE_ALIASES
 
     # ----------------------------------------------------------------------------- helpers
@@ -292,4 +292,4 @@ def _single(current: T | None, value: T, command: EppCommand[Any]) -> T:
 
 
 def _wrong_command(command: EppCommand[Any]) -> ValueError:
-    return ValueError(f"This KazNIC extension cannot be used with {command.operation}")
+    return ValueError(f"This registry extension cannot be used with {command.operation}")

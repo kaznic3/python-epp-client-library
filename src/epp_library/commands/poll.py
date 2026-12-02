@@ -5,9 +5,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import ClassVar
 
-from kaznic_epp.commands import validation as v
-from kaznic_epp.commands.base import EppCommand
-from kaznic_epp.responses import PollResult
+from epp_library.commands import validation as v
+from epp_library.commands.base import EppCommand
+from epp_library.responses import PollResult
 
 __all__ = ["Poll"]
 

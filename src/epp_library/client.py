@@ -23,39 +23,39 @@ from collections.abc import Callable, Iterable
 from types import TracebackType
 from typing import Any, TypeVar, overload
 
-from kaznic_epp._compat import is_blank, utf16_len
-from kaznic_epp.commands.base import EppCommand
-from kaznic_epp.config import EppClientConfig
-from kaznic_epp.errors import (
+from epp_library._compat import is_blank, utf16_len
+from epp_library.commands.base import EppCommand
+from epp_library.config import EppClientConfig
+from epp_library.errors import (
     DecodeError,
     EppError,
     SessionStateError,
     TransportError,
     UnsupportedCommandError,
 )
-from kaznic_epp.profile import (
+from epp_library.profile import (
     EppGreeting,
     EppProfile,
     ProfileId,
     ProfileSelectionReport,
 )
-from kaznic_epp.results import (
+from epp_library.results import (
     EppPreparedRequest,
     EppReply,
     EppWireExchange,
     EppWireGreeting,
     code_ends_session,
 )
-from kaznic_epp.transport import FrameTransport
-from kaznic_epp.xml import raw, session_xml
-from kaznic_epp.xml.greeting import parse_greeting
-from kaznic_epp.xml.names import object_uri_for_operation
-from kaznic_epp.xml.raw_command import (
+from epp_library.transport import FrameTransport
+from epp_library.xml import raw, session_xml
+from epp_library.xml.greeting import parse_greeting
+from epp_library.xml.names import object_uri_for_operation
+from epp_library.xml.raw_command import (
     MAX_REQUEST_XML_BYTES,
     require_response_type,
     validate_raw_command,
 )
-from kaznic_epp.xml.redact import redact
+from epp_library.xml.redact import redact
 
 __all__ = ["MAX_REQUEST_XML_BYTES", "EppClient", "SessionState"]
 
@@ -76,7 +76,7 @@ class SessionState(enum.Enum):
 
 
 class EppClient:
-    """One EPP session. Create it with :func:`kaznic_epp.session.open_session`."""
+    """One EPP session. Create it with :func:`epp_library.session.open_session`."""
 
     MAX_REQUEST_XML_BYTES = MAX_REQUEST_XML_BYTES
 

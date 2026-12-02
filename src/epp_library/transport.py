@@ -15,8 +15,8 @@ import tempfile
 from pathlib import Path
 from typing import Any, Protocol
 
-from kaznic_epp.config import EppClientConfig, TlsConfig
-from kaznic_epp.errors import TransportError
+from epp_library.config import EppClientConfig, TlsConfig
+from epp_library.errors import TransportError
 
 __all__ = [
     "HEADER_LENGTH",
@@ -38,7 +38,7 @@ _HEADER = struct.Struct(">i")
 
 
 class FrameTransport(Protocol):
-    """What :class:`~kaznic_epp.client.EppClient` needs from a transport."""
+    """What :class:`~epp_library.client.EppClient` needs from a transport."""
 
     def exchange(self, xml: str) -> str:
         """Sends one frame and returns the next frame; raises on any transport failure."""
@@ -238,7 +238,7 @@ def _load_key_store(context: ssl.SSLContext, config: TlsConfig) -> None:
     pem = key.private_bytes(
         Encoding.PEM, PrivateFormat.PKCS8, BestAvailableEncryption(passphrase)
     ) + b"".join(item.public_bytes(Encoding.PEM) for item in [certificate, *additional])
-    descriptor, name = tempfile.mkstemp(prefix="kaznic-epp-", suffix=".pem")
+    descriptor, name = tempfile.mkstemp(prefix="epp-library-", suffix=".pem")
     try:
         with contextlib.suppress(OSError):
             os.chmod(name, 0o600)
@@ -256,7 +256,7 @@ def _read_pkcs12(path: Path, password: str) -> tuple[Any, Any, list[Any]]:
     except ImportError as error:
         raise TransportError(
             "PKCS12 key/trust stores require the 'cryptography' package "
-            "(pip install kaznic-epp[tls]); PEM stores work without it"
+            "(pip install epp-library[tls]); PEM stores work without it"
         ) from error
     data = Path(path).read_bytes()
     candidates: list[bytes | None] = [password.encode("utf-8")] if password else [None, b""]

@@ -1,6 +1,6 @@
-"""KazNIC account-1.0 ``<info><account:info>`` command and result (Java ``AccountInfo``).
+"""Registry account-1.0 ``<info><account:info>`` command and result (Java ``AccountInfo``).
 
-Value types only; the KazNIC codec writes and reads the XML.
+Value types only; the registry codec writes and reads the XML.
 """
 
 from __future__ import annotations
@@ -11,13 +11,13 @@ from decimal import Decimal
 from enum import Enum
 from typing import ClassVar
 
-from kaznic_epp.commands.base import EppCommand
-from kaznic_epp.profile import ProfileId
+from epp_library.commands.base import EppCommand
+from epp_library.profile import ProfileId
 
-__all__ = ["KAZNIC_PROFILE_ID", "AccountInfo", "AccountInfoResult", "AccountItem", "LockedDomain"]
+__all__ = ["REGISTRY_PROFILE_ID", "AccountInfo", "AccountInfoResult", "AccountItem", "LockedDomain"]
 
-KAZNIC_PROFILE_ID = ProfileId("kaznic", "2026")
-"""Exact identifier ``kaznic:2026``; the configuration may also use the label ``v1``."""
+REGISTRY_PROFILE_ID = ProfileId("registry", "2026")
+"""Exact identifier ``registry:2026``; the configuration may also use the label ``v1``."""
 
 
 class AccountItem(Enum):
@@ -44,7 +44,7 @@ class AccountInfo(EppCommand["AccountInfoResult"]):
 
     With no items the server returns balance, credit limit and locked amount.
 
-    :param profile_id: KazNIC profile used to encode the request, ``kaznic:2026`` by default
+    :param profile_id: registry profile used to encode the request, ``registry:2026`` by default
     :param items: account information items requested; ``None`` or empty asks for the server
         defaults
     :raises TypeError: if the profile or an item is ``None`` or of the wrong type
@@ -54,7 +54,7 @@ class AccountInfo(EppCommand["AccountInfoResult"]):
     mutating: ClassVar[bool] = False
     Item: ClassVar[type[AccountItem]] = AccountItem
 
-    profile_id: ProfileId = KAZNIC_PROFILE_ID
+    profile_id: ProfileId = REGISTRY_PROFILE_ID
     items: Set[AccountItem] = frozenset()
 
     def __post_init__(self) -> None:
@@ -77,7 +77,7 @@ class AccountInfo(EppCommand["AccountInfoResult"]):
         return cls(profile_id, frozenset(items))
 
     @classmethod
-    def all(cls, profile_id: ProfileId = KAZNIC_PROFILE_ID) -> AccountInfo:
+    def all(cls, profile_id: ProfileId = REGISTRY_PROFILE_ID) -> AccountInfo:
         """Requests every element including the list of locked domains (Java ``Builder.all``)."""
         return cls(profile_id, frozenset(AccountItem))
 

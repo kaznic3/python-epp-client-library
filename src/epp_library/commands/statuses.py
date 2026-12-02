@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import ClassVar
 
-from kaznic_epp.commands.validation import required
+from epp_library.commands.validation import required
 
 __all__ = ["StatusCodes"]
 

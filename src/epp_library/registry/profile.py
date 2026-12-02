@@ -1,8 +1,8 @@
-"""The KazNIC profile ``kaznic:2026`` (label ``v1``; Java ``Kaznic2026Profile``).
+"""The registry profile ``registry:2026`` (label ``v1``).
 
-The single profile of the KazNIC documentation release 01.06.2026: the RFC 5730-5733 commands,
-secDNS-1.1 and rgp-1.0, the KazNIC extensions contact-ext, kz-law-ext, srvloc and account, and the
-registry rules of :mod:`kaznic_epp.kaznic.validation`. Each extension is accepted under every URI
+The single profile of the registry documentation release 01.06.2026: the RFC 5730-5733 commands,
+secDNS-1.1 and rgp-1.0, the registry extensions contact-ext, kz-law-ext, srvloc and account, and the
+registry rules of :mod:`epp_library.registry.validation`. Each extension is accepted under every URI
 form the registry documents use in greeting examples; the first form the server advertises is
 used on the wire.
 """
@@ -13,27 +13,27 @@ from collections.abc import Sequence
 from collections.abc import Set as AbstractSet
 from typing import Any, ClassVar
 
-from kaznic_epp.commands.contact import ContactCreate, ContactUpdate
-from kaznic_epp.commands.rules import ContactRules
-from kaznic_epp.kaznic import validation, wire
-from kaznic_epp.kaznic.account import KAZNIC_PROFILE_ID, AccountInfo, AccountItem
-from kaznic_epp.kaznic.codec import KaznicCodec
-from kaznic_epp.profile import BaseProfile, EppGreeting, ProfileId, ProfileMatch
-from kaznic_epp.standard import STANDARD_OPERATIONS
-from kaznic_epp.xml import session_xml
-from kaznic_epp.xml.names import (
+from epp_library.commands.contact import ContactCreate, ContactUpdate
+from epp_library.commands.rules import ContactRules
+from epp_library.registry import validation, wire
+from epp_library.registry.account import REGISTRY_PROFILE_ID, AccountInfo, AccountItem
+from epp_library.registry.codec import RegistryCodec
+from epp_library.profile import BaseProfile, EppGreeting, ProfileId, ProfileMatch
+from epp_library.standard import STANDARD_OPERATIONS
+from epp_library.xml import session_xml
+from epp_library.xml.names import (
     CONTACT_NS,
     advertised_standard_extensions,
     supported_object_uris,
 )
 
-__all__ = ["KAZNIC_PROFILE_ID", "KaznicProfile"]
+__all__ = ["REGISTRY_PROFILE_ID", "RegistryProfile"]
 
 
-class KaznicProfile(BaseProfile):
-    """KazNIC 2026 profile; stateless, so one instance may serve any number of sessions."""
+class RegistryProfile(BaseProfile):
+    """Registry 2026 profile; stateless, so one instance may serve any number of sessions."""
 
-    ID: ClassVar[ProfileId] = KAZNIC_PROFILE_ID
+    ID: ClassVar[ProfileId] = REGISTRY_PROFILE_ID
     CONTACT_EXTENSION_ALIASES: ClassVar[tuple[str, ...]] = wire.CONTACT_EXTENSION_ALIASES
     KZ_LAW_EXTENSION_2_ALIASES: ClassVar[tuple[str, ...]] = wire.KZ_LAW_EXTENSION_2_ALIASES
     KZ_LAW_EXTENSION_1_ALIASES: ClassVar[tuple[str, ...]] = wire.KZ_LAW_EXTENSION_1_ALIASES
@@ -43,14 +43,14 @@ class KaznicProfile(BaseProfile):
     OPERATIONS: ClassVar[frozenset[str]] = STANDARD_OPERATIONS | {"account:info"}
 
     def __init__(self) -> None:
-        self._codec = KaznicCodec(KAZNIC_PROFILE_ID)
+        self._codec = RegistryCodec(REGISTRY_PROFILE_ID)
         # Appendix 1: residenceDetails is required for a contact that is (or becomes) a
         # registrant; other contacts may omit it. Only the server knows which contacts those are.
         self._rules = ContactRules(residence_allowed=True, residence_required=False)
 
     @property
     def id(self) -> ProfileId:
-        return KAZNIC_PROFILE_ID
+        return REGISTRY_PROFILE_ID
 
     @property
     def version_label(self) -> str:
@@ -63,7 +63,7 @@ class KaznicProfile(BaseProfile):
         return 2026
 
     @property
-    def codec(self) -> KaznicCodec:
+    def codec(self) -> RegistryCodec:
         return self._codec
 
     @property
@@ -88,14 +88,14 @@ class KaznicProfile(BaseProfile):
         return ProfileMatch.incompatible(*reasons) if reasons else ProfileMatch.success()
 
     def validate(self, command: Any) -> None:
-        """KazNIC registry rules (zones, delegation, Latin contact data, residence details).
+        """Registry rules (zones, delegation, Latin contact data, residence details).
 
         :raises ValueError: if the command breaks a registry rule or ``account:info`` was built
             for another profile
         """
-        if isinstance(command, AccountInfo) and command.profile_id != KAZNIC_PROFILE_ID:
+        if isinstance(command, AccountInfo) and command.profile_id != REGISTRY_PROFILE_ID:
             raise ValueError(
-                f"Command profile {command.profile_id} does not match session {KAZNIC_PROFILE_ID}"
+                f"Command profile {command.profile_id} does not match session {REGISTRY_PROFILE_ID}"
             )
         if isinstance(command, ContactCreate):
             self._rules.validate(command.residence_details)
@@ -108,7 +108,7 @@ class KaznicProfile(BaseProfile):
         return supported_object_uris(greeting.object_uris)
 
     def login_extension_uris(self, greeting: EppGreeting) -> Sequence[str]:
-        """One advertised URI per KazNIC extension, then the advertised secDNS and RGP URIs."""
+        """One advertised URI per registry extension, then the advertised secDNS and RGP URIs."""
         uris = [
             uri
             for uri in (
@@ -126,12 +126,12 @@ class KaznicProfile(BaseProfile):
         return tuple(uris)
 
     def hello_request(self) -> str:
-        """KazNIC rejects the RFC hello frame with 2000, so hello goes inside ``<command>``."""
+        """The registry rejects the RFC hello frame with 2000, so hello goes inside ``<command>``."""
         return session_xml.command_hello()
 
     def account_info(self, *items: AccountItem) -> AccountInfo:
-        """``account:info`` for this profile (Java ``KaznicCommandFactory.accountInfo``)."""
-        return AccountInfo.of(KAZNIC_PROFILE_ID, *items)
+        """``account:info`` for this profile."""
+        return AccountInfo.of(REGISTRY_PROFILE_ID, *items)
 
     @staticmethod
     def advertises(greeting: EppGreeting, aliases: Sequence[str]) -> bool:
@@ -139,4 +139,4 @@ class KaznicProfile(BaseProfile):
         return wire.advertises(greeting, aliases)
 
     def __repr__(self) -> str:
-        return f"KaznicProfile({KAZNIC_PROFILE_ID})"
+        return f"RegistryProfile({REGISTRY_PROFILE_ID})"

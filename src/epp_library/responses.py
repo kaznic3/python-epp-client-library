@@ -163,7 +163,7 @@ class DomainInfoResult:
 
     @dataclass(frozen=True, slots=True)
     class LegalInfo:
-        """KazNIC legal information: registration purpose and signature hashes."""
+        """Registry legal information: registration purpose and signature hashes."""
 
         registration_purpose: str = ""
         signatures: tuple[DomainInfoResult.SignatureHash, ...] = ()
@@ -300,4 +300,4 @@ class PollResult:
     data: object = None
 
 
-from kaznic_epp.commands.values import HostAddress, ResidenceDetails
+from epp_library.commands.values import HostAddress, ResidenceDetails

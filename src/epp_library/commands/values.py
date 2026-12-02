@@ -9,10 +9,10 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import ClassVar
 
-from kaznic_epp import idn
-from kaznic_epp._compat import java_trim
-from kaznic_epp.commands import validation as v
-from kaznic_epp.commands.base import CommandExtension, masked_repr
+from epp_library import idn
+from epp_library._compat import java_trim
+from epp_library.commands import validation as v
+from epp_library.commands.base import CommandExtension, masked_repr
 
 __all__ = [
     "ContactReference",
@@ -177,7 +177,7 @@ class Disclose:
 
 @dataclass(frozen=True, slots=True, repr=False)
 class ResidenceDetails(CommandExtension):
-    """KazNIC contact residence details; ``country`` and ``external_id_type`` are upper-cased.
+    """Registry contact residence details; ``country`` and ``external_id_type`` are upper-cased.
 
     ``repr`` masks ``external_id_value`` (the XML redactor masks ``externalIdValue`` as well).
     """

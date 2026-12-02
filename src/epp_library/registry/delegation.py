@@ -1,4 +1,4 @@
-"""Confirmed KazNIC delegation rule (Java ``KaznicDelegation``).
+"""Confirmed registry delegation rule (Java ``RegistryDelegation``).
 
 A nonempty delegation needs at least two distinct nameservers; zero-NS scenarios await a registry
 clarification and are left to the server.
@@ -8,13 +8,13 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 
-from kaznic_epp import idn
-from kaznic_epp.commands.domain import DomainUpdate
-from kaznic_epp.commands.values import DomainHostAttribute
+from epp_library import idn
+from epp_library.commands.domain import DomainUpdate
+from epp_library.commands.values import DomainHostAttribute
 
-__all__ = ["KaznicDelegation", "after_update", "names", "validate"]
+__all__ = ["RegistryDelegation", "after_update", "names", "validate"]
 
-_MESSAGE = "KazNIC: для делегирования нужны два разных NS"
+_MESSAGE = "Реестр: для делегирования нужны два разных NS"
 
 
 def _normalized(values: Iterable[str]) -> dict[str, None]:
@@ -62,8 +62,8 @@ def after_update(current: Iterable[str], update: DomainUpdate) -> frozenset[str]
     return frozenset(result)
 
 
-class KaznicDelegation:
-    """Namespace mirroring the Java ``KaznicDelegation`` utility class."""
+class RegistryDelegation:
+    """Namespace mirroring the Java ``RegistryDelegation`` utility class."""
 
     __slots__ = ()
 
