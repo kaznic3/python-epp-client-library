@@ -1,4 +1,4 @@
-"""Regression tests for the vadim-repair1 quick fixes.
+"""Regression tests for the quick fixes.
 
 - the production transport bounds a whole response frame, not each read;
 - ``equals_ignore_case`` compares UTF-16 units and never raises on surrogate pairs;
