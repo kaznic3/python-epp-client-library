@@ -1,6 +1,6 @@
 """Incoming EPP XML: the bound wire model and the strict response decoders.
 
-Java ``EppWire``/``ContactWire``/``DomainWire``/``HostWire``/``SecDnsWire``/``RgpWire`` (response
+Java ``EppWire``/``ContactWire``/``DomainWire``/``HostWire``/``SecDnsWire`` (response
 side), ``EppXmlBinding.unmarshal``, ``EppResponseValues``, ``ObjectResponseDecoder`` and
 ``CheckResponseDecoder``.
 
@@ -44,7 +44,6 @@ from eppclient.xml.names import (
     DOMAIN_NS,
     EPP_NS,
     HOST_NS,
-    RGP_NS,
     SECDNS_NS,
 )
 from eppclient.xml.redact import redact, redact_element
@@ -72,8 +71,6 @@ __all__ = [
     "HostCreateData",
     "HostInfoData",
     "PanTransaction",
-    "RgpInfoData",
-    "RgpUpdateData",
     "SecDnsDs",
     "SecDnsInfoData",
     "SecDnsKey",
@@ -487,20 +484,6 @@ class SecDnsInfoData:
     key_data: list[SecDnsKey]
 
 
-@dataclass(slots=True)
-class RgpInfoData:
-    """``rgp:infData`` status codes (``s`` attributes, ``None`` when absent)."""
-
-    statuses: list[str | None]
-
-
-@dataclass(slots=True)
-class RgpUpdateData:
-    """``rgp:upData`` status codes."""
-
-    statuses: list[str | None]
-
-
 # ----------------------------------------------------------------------------------- binders
 
 
@@ -745,12 +728,6 @@ _BINDERS: Mapping[tuple[str, str], Callable[[etree._Element], object]] = {
     (SECDNS_NS, "infData"): _secdns_info,
     (SECDNS_NS, "create"): _secdns_numbers,
     (SECDNS_NS, "update"): _secdns_numbers,
-    (RGP_NS, "infData"): lambda e: RgpInfoData(
-        [item.get("s") for item in children(e, RGP_NS, "rgpStatus")]
-    ),
-    (RGP_NS, "upData"): lambda e: RgpUpdateData(
-        [item.get("s") for item in children(e, RGP_NS, "rgpStatus")]
-    ),
 }
 
 
@@ -965,7 +942,8 @@ def required_text(raw: str | None, name: str) -> str:
 def required_instant(raw: str | None, name: str) -> datetime:
     """Required timestamp (``Response missing`` / ``Invalid EPP timestamp``)."""
     parsed = instant(required_text(raw, name))
-    assert parsed is not None
+    if parsed is None:  # unreachable: required_text rejects blank input
+        raise DecodeError(f"Response missing {name}")
     return parsed
 
 
@@ -1126,12 +1104,11 @@ def domain_info(
     legal: Callable[[list[object]], DomainInfoResult.LegalInfo | None],
     profile_data: Callable[[list[object]], Sequence[object]],
 ) -> DomainInfoResult:
-    """``domain:infData`` with secDNS and RGP info and the profile hooks."""
+    """``domain:infData`` with secDNS info and the profile hooks."""
     info = value(response.res_data, DomainInfoData)
     if info is None:
         raise DecodeError("Successful domain:info response has no domain:infData")
     extensions = _extension_values(response)
-    rgp = value(response.extension, RgpInfoData)
     return DomainInfoResult(
         text(info.name),
         text(info.roid),
@@ -1147,7 +1124,6 @@ def domain_info(
         legal(extensions),
         java_trim(text(info.created_at)),
         _secdns_info_result(value(response.extension, SecDnsInfoData)),
-        () if rgp is None else _codes(rgp.statuses),
         tuple(profile_data(extensions)),
         ()
         if info.ns is None

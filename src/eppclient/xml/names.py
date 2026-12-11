@@ -22,7 +22,6 @@ __all__ = [
     "KZ_LAW_EXT_NS",
     "NSMAP",
     "PREFIXES",
-    "RGP_NS",
     "SECDNS_NS",
     "SRVLOC_NS",
     "STANDARD_EXTENSIONS",
@@ -41,8 +40,6 @@ DOMAIN_NS = "urn:ietf:params:xml:ns:domain-1.0"
 HOST_NS = "urn:ietf:params:xml:ns:host-1.0"
 SECDNS_NS = "urn:ietf:params:xml:ns:secDNS-1.1"
 """RFC 5910 DNSSEC mapping; the older RFC 4310 secDNS-1.0 is not supported."""
-RGP_NS = "urn:ietf:params:xml:ns:rgp-1.0"
-"""RFC 3915 Registry Grace Period mapping."""
 
 CONTACT_EXT_NS = "urn:kaznic:params:xml:ns:contact-ext-1.0"
 KZ_LAW_EXT_NS = "urn:kaznic:params:xml:ns:kz-law-ext-2.0"
@@ -59,7 +56,6 @@ PREFIXES: Mapping[str | None, str] = MappingProxyType(
         "domain": DOMAIN_NS,
         "host": HOST_NS,
         "secDNS": SECDNS_NS,
-        "rgp": RGP_NS,
         "contact-ext": CONTACT_EXT_NS,
         "kz-law-ext": KZ_LAW_EXT_NS,
         "srvloc": SRVLOC_NS,
@@ -76,7 +72,7 @@ _URI_TO_PREFIX: Mapping[str, str | None] = MappingProxyType(
     {uri: prefix for prefix, uri in PREFIXES.items()}
 )
 
-STANDARD_EXTENSIONS: tuple[str, ...] = (SECDNS_NS, RGP_NS)
+STANDARD_EXTENSIONS: tuple[str, ...] = (SECDNS_NS,)
 """IETF extension URIs implemented by the core codec, in login order."""
 
 _OBJECTS: Mapping[str, str] = MappingProxyType(
@@ -113,5 +109,5 @@ def supported_object_uris(object_uris: AbstractSet[str]) -> tuple[str, ...]:
 
 
 def advertised_standard_extensions(extension_uris: AbstractSet[str]) -> tuple[str, ...]:
-    """Java ``StandardExtensions.advertised``: secDNS and RGP if advertised, in that order."""
+    """Java ``StandardExtensions.advertised``: secDNS if advertised."""
     return tuple(uri for uri in STANDARD_EXTENSIONS if uri in extension_uris)

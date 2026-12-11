@@ -1,7 +1,7 @@
 """The .KZ registry profile ``v1`` (Java ``Profile``).
 
 The single profile of the registry documentation release 01.06.2026: the RFC 5730-5733 commands,
-secDNS-1.1 and rgp-1.0, the registry extensions contact-ext, kz-law-ext, srvloc and account, and
+secDNS-1.1, the registry extensions contact-ext, kz-law-ext, srvloc and account, and
 the registry rules of :mod:`eppclient.profile.v1.validation`. Each extension is accepted under
 every URI form the registry documents use in greeting examples; the first form the server
 advertises is used on the wire.
@@ -111,7 +111,7 @@ class Profile(BaseProfile):
         return supported_object_uris(greeting.object_uris)
 
     def login_extension_uris(self, greeting: EppGreeting) -> Sequence[str]:
-        """One advertised URI per registry extension, then the advertised secDNS and RGP URIs."""
+        """One advertised URI per registry extension, then the advertised secDNS URI."""
         uris = [
             uri
             for uri in (

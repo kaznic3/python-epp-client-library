@@ -50,7 +50,6 @@ from eppclient.command.host import (
     HostUpdate,
 )
 from eppclient.command.poll import Poll
-from eppclient.command.rgp import RgpRestore
 from eppclient.command.secdns import DsData, KeyData, SecDnsCreate, SecDnsUpdate
 from eppclient.command.values import (
     ContactReference,
@@ -66,7 +65,6 @@ from eppclient.xml.names import (
     EPP_NS,
     HOST_NS,
     PREFIXES,
-    RGP_NS,
     SECDNS_NS,
 )
 from eppclient.xml.secure import XML_DECLARATION
@@ -78,7 +76,6 @@ __all__ = [
     "encode_standard",
     "epp",
     "java_instant",
-    "rgp_update",
     "secdns_create",
     "secdns_update",
     "serialize",
@@ -93,7 +90,6 @@ STANDARD_DECLARATIONS: tuple[tuple[str | None, str], ...] = (
     ("domain", DOMAIN_NS),
     ("contact", CONTACT_NS),
     ("host", HOST_NS),
-    ("rgp", RGP_NS),
 )
 """Root declarations of the core JAXB binding (Java ``EppXmlBinding.standard()``) in its order."""
 
@@ -429,9 +425,7 @@ def _domain_update(container: etree._Element, command: DomainUpdate) -> None:
         command.remove_contacts,
         command.remove_statuses,
     )
-    restore = any(isinstance(item, RgpRestore) for item in command.extensions)
-    if not is_blank(command.registrant) or not is_blank(command.auth_info) or restore:
-        # RFC 3915 3.2.1: a restore is carried by a domain:update with an empty domain:chg.
+    if not is_blank(command.registrant) or not is_blank(command.auth_info):
         change = add(element, DOMAIN_NS, "chg")
         _optional(change, DOMAIN_NS, "registrant", _blank_to_none(command.registrant))
         if not is_blank(command.auth_info):
@@ -511,24 +505,6 @@ def secdns_update(source: SecDnsUpdate) -> etree._Element:
     if source.max_sig_life is not None:
         change = add(element, SECDNS_NS, "chg")
         add(change, SECDNS_NS, "maxSigLife", str(source.max_sig_life))
-    return element
-
-
-def rgp_update(source: RgpRestore) -> etree._Element:
-    """RFC 3915 ``<rgp:update><rgp:restore op="..."/></rgp:update>`` with an optional report."""
-    element = etree.Element(f"{{{RGP_NS}}}update")
-    restore = add(element, RGP_NS, "restore", attributes=[("op", source.operation.wire)])
-    report = source.report
-    if report is not None:
-        body = add(restore, RGP_NS, "report")
-        add(body, RGP_NS, "preData", report.pre_data)
-        add(body, RGP_NS, "postData", report.post_data)
-        add(body, RGP_NS, "delTime", java_instant(report.deleted_at))
-        add(body, RGP_NS, "resTime", java_instant(report.restored_at))
-        add(body, RGP_NS, "resReason", report.reason)
-        for statement in report.statements:
-            add(body, RGP_NS, "statement", statement)
-        _optional(body, RGP_NS, "other", _blank_to_none(report.other))
     return element
 
 

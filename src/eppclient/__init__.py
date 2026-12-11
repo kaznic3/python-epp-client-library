@@ -1,6 +1,6 @@
 """EPP client library for the .KZ registry.
 
-Synchronous RFC 5730-5734 EPP client with secDNS-1.1 (RFC 5910), RGP (RFC 3915), the .KZ registry
+Synchronous RFC 5730-5734 EPP client with secDNS-1.1 (RFC 5910), the .KZ registry
 2026 profile (contact-ext, kz-law-ext, srvloc, account).
 
 A session in brief::
@@ -62,9 +62,6 @@ from eppclient.command import (
     Poll,
     PostalInfo,
     ResidenceDetails,
-    RgpOperation,
-    RgpReport,
-    RgpRestore,
     SecDnsCreate,
     SecDnsUpdate,
     StatusCodes,
@@ -197,9 +194,6 @@ __all__ = [
     "RegistrationPurpose",
     "RegistryNotice",
     "ResidenceDetails",
-    "RgpOperation",
-    "RgpReport",
-    "RgpRestore",
     "SecDnsCreate",
     "SecDnsUpdate",
     "ServerLocation",

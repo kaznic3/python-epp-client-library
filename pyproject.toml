@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "eppclient"
 dynamic = ["version"]
-description = "EPP client library for the .KZ registry: RFC 5730-5734, secDNS, RGP and the registry extensions"
+description = "EPP client library for the .KZ registry: RFC 5730-5734, secDNS and the registry extensions"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
@@ -22,7 +22,7 @@ classifiers = [
     "Topic :: Internet :: Name Service (DNS)",
     "Typing :: Typed",
 ]
-dependencies = ["lxml>=5.2"]
+dependencies = ["lxml>=6.0"]
 
 [project.urls]
 Repository = "https://gitlab.nic.kz/KazNIC/python-epp-client-library"

@@ -49,7 +49,7 @@ class EppCommand(Generic[ResultT_co]):
 class CommandExtension:
     """Marker base for data of one EPP ``<extension>`` element attached to a command.
 
-    Standard extensions (secDNS, RGP) live in the core; registry extensions are defined by profile
+    Standard extensions (secDNS) live in the core; registry extensions are defined by profile
     modules. The selected profile's codec decides whether it can encode a given extension.
     """
 

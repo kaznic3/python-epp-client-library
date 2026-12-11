@@ -32,7 +32,6 @@ from eppclient.command.host import (
     HostUpdate,
 )
 from eppclient.command.poll import Poll
-from eppclient.command.rgp import RgpOperation, RgpReport, RgpRestore
 from eppclient.command.rules import ContactRules
 from eppclient.command.secdns import DsData, KeyData, SecDnsCreate, SecDnsUpdate
 from eppclient.command.statuses import StatusCodes
@@ -85,9 +84,6 @@ __all__ = [
     "Poll",
     "PostalInfo",
     "ResidenceDetails",
-    "RgpOperation",
-    "RgpReport",
-    "RgpRestore",
     "SecDnsCreate",
     "SecDnsUpdate",
     "StatusCodes",

@@ -1,7 +1,7 @@
 """Common EPP codec for contact, domain, host and poll commands (Java ``AbstractEppCodec``).
 
-:class:`BaseCodec` encodes RFC 5730-5733 commands with the standard secDNS (RFC 5910) and RGP
-(RFC 3915) extensions and decodes their replies strictly. Profiles contribute registry
+:class:`BaseCodec` encodes RFC 5730-5733 commands with the standard secDNS (RFC 5910)
+extension and decodes their replies strictly. Profiles contribute registry
 extensions, registry-only commands and namespace aliases by overriding the hooks (Java protected
 methods in snake_case):
 
@@ -63,7 +63,6 @@ from eppclient.command.host import (
     HostUpdate,
 )
 from eppclient.command.poll import Poll
-from eppclient.command.rgp import RgpRestore
 from eppclient.command.secdns import SecDnsCreate, SecDnsUpdate
 from eppclient.command.values import ResidenceDetails
 from eppclient.errors import DecodeError, UnsupportedCommandError
@@ -79,7 +78,7 @@ from eppclient.response import (
 from eppclient.results import EppReply
 from eppclient.xml import decode, encode
 from eppclient.xml.decode import WireContainer, WireResponse
-from eppclient.xml.names import EPP_NS, RGP_NS, SECDNS_NS
+from eppclient.xml.names import EPP_NS, SECDNS_NS
 from eppclient.xml.redact import redact
 
 __all__ = ["BaseCodec"]
@@ -110,7 +109,7 @@ class BaseCodec:
     def declared_prefixes(self) -> encode.Declarations:
         """Root namespace declarations of outgoing documents, in JAXB order.
 
-        The default is the core binding (default EPP, secDNS, domain, contact, host, rgp).
+        The default is the core binding (default EPP, secDNS, domain, contact, host).
         """
         return encode.STANDARD_DECLARATIONS
 
@@ -136,7 +135,7 @@ class BaseCodec:
         extensions: Sequence[CommandExtension],
         greeting: EppGreeting,
     ) -> list[etree._Element]:
-        """Extension elements for values the core did not consume (secDNS and RGP are done).
+        """Extension elements for values the core did not consume (secDNS is done).
 
         Values the profile does not know must be rejected; the default rejects everything with
         :class:`UnsupportedCommandError`.
@@ -291,10 +290,7 @@ class BaseCodec:
             elif isinstance(item, SecDnsUpdate) and isinstance(command, DomainUpdate):
                 self.require_advertised(greeting, [SECDNS_NS], "secDNS-1.1")
                 elements.append(encode.secdns_update(item))
-            elif isinstance(item, RgpRestore) and isinstance(command, DomainUpdate):
-                self.require_advertised(greeting, [RGP_NS], "rgp-1.0")
-                elements.append(encode.rgp_update(item))
-            elif isinstance(item, SecDnsCreate | SecDnsUpdate | RgpRestore):
+            elif isinstance(item, SecDnsCreate | SecDnsUpdate):
                 raise ValueError(f"{type(item).__name__} cannot be used with {command.operation}")
             else:
                 remaining.append(item)

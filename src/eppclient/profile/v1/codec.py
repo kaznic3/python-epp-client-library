@@ -51,7 +51,6 @@ from eppclient.xml.names import (
     EPP_NS,
     HOST_NS,
     KZ_LAW_EXT_NS,
-    RGP_NS,
     SECDNS_NS,
     SRVLOC_NS,
 )
@@ -69,7 +68,6 @@ KZ_DECLARATIONS: tuple[tuple[str | None, str], ...] = (
     ("contact", CONTACT_NS),
     ("host", HOST_NS),
     ("contact-ext", CONTACT_EXT_NS),
-    ("rgp", RGP_NS),
     ("account", ACCOUNT_REQUEST_NS),
     ("account-data", ACCOUNT_NS),
 )

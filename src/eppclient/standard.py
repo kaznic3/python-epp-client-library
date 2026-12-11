@@ -1,7 +1,7 @@
 """Generic RFC 5730-5733 profile for EPP servers without the .KZ registry extensions.
 
 :class:`StandardProfile` (version ``5730``) speaks plain EPP: contact, domain and
-host objects, poll, and the standard secDNS-1.1 and rgp-1.0 extensions. It has no registry
+host objects, poll, and the standard secDNS-1.1 extension. It has no registry
 extensions, so contact residence details and any other non-standard command extension are
 refused. Like the Java RFC command factory (``DefaultEppCommandFactory``), it requires the
 contact ``name`` that RFC 5733 makes mandatory in ``postalInfo``.
@@ -110,5 +110,5 @@ class StandardProfile(BaseProfile):
         return supported_object_uris(greeting.object_uris)
 
     def login_extension_uris(self, greeting: EppGreeting) -> Sequence[str]:
-        """secDNS-1.1 and rgp-1.0 when advertised."""
+        """secDNS-1.1 when advertised."""
         return advertised_standard_extensions(greeting.extension_uris)

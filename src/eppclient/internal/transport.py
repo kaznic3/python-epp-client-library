@@ -224,7 +224,8 @@ def build_ssl_context(config: TlsConfig) -> ssl.SSLContext:
 
 
 def _load_trust_store(context: ssl.SSLContext, config: TlsConfig) -> None:
-    assert config.trust_store is not None
+    if config.trust_store is None:
+        raise TransportError("Trust store path is not set")
     if config.trust_store_type == "PEM":
         context.load_verify_locations(cafile=os.fspath(config.trust_store))
         return
@@ -239,7 +240,8 @@ def _load_trust_store(context: ssl.SSLContext, config: TlsConfig) -> None:
 
 
 def _load_key_store(context: ssl.SSLContext, config: TlsConfig) -> None:
-    assert config.key_store is not None
+    if config.key_store is None:
+        raise TransportError("Key store path is not set")
     if config.key_store_type == "PEM":
         context.load_cert_chain(
             os.fspath(config.key_store), password=config.key_store_password or None

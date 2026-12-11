@@ -217,7 +217,6 @@ class DomainInfoResult:
     legal_info: DomainInfoResult.LegalInfo | None = None
     created_at_text: str = ""
     sec_dns: DomainInfoResult.SecDnsInfo | None = None
-    rgp_statuses: tuple[str, ...] = ()
     extensions: tuple[object, ...] = ()
     name_server_attributes: tuple[DomainInfoResult.NameServerAttribute, ...] = ()
 
@@ -228,7 +227,6 @@ class DomainInfoResult:
             "contacts",
             "nameservers",
             "subordinate_hosts",
-            "rgp_statuses",
             "extensions",
             "name_server_attributes",
         )

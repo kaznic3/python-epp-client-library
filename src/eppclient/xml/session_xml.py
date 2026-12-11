@@ -3,7 +3,7 @@
 Login XML contains credentials and must not be logged unredacted. Element order follows the
 JAXB ``propOrder`` of ``EppWire.Command`` and ``EppWire.Login``. The documents are written by the
 core JAXB binding, so the root declares the EPP default namespace and the secDNS, domain, contact,
-host and rgp prefixes exactly as the Java output does.
+host prefixes exactly as the Java output does.
 """
 
 from __future__ import annotations
