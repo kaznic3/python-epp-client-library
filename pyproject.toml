@@ -25,8 +25,8 @@ classifiers = [
 dependencies = ["lxml>=6.0"]
 
 [project.urls]
-Repository = "https://gitlab.nic.kz/KazNIC/python-epp-client-library"
-Issues = "https://gitlab.nic.kz/KazNIC/python-epp-client-library/-/issues"
+Repository = "https://github.com/kaznic3/python-epp-client-library"
+Issues = "https://github.com/kaznic3/python-epp-client-library/issues"
 
 [project.optional-dependencies]
 # PKCS#12 client/trust stores for TLS; PEM files work without it.
