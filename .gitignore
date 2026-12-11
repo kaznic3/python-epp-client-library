@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual environments and tool caches
+.venv/
+.venv*/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# IDE
+.idea/
+.vscode/
+nbproject/
+
+# Local secrets and registry credentials
+.env
+.env.*
+.pypirc
+secrets.properties
+private-input/
+*.p12
+*.pfx
+*.jks
